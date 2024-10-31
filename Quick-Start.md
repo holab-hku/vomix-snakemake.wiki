@@ -6,7 +6,8 @@
 conda config --set channel_priority strict
 
 # install base environment
-conda create -n vomix -c conda-forge bioconda/label/cf201901::snakemake bioconda/label/cf201901::entrez-direct -y
+conda create -n vomix -c conda-forge mamba create -n vomix -c conda-forge bioconda::snakemake bioconda/label/cf201901::entrez-direct -y
+ bioconda/label/cf201901::entrez-direct -y
 conda activate vomix
 
 # verify the two essential base tools are running
