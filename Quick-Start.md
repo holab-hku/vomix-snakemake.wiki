@@ -3,6 +3,9 @@
 1. Install the vOMIX-MEGA base environment
 ```bash
 # [IMPORTANT] Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
 conda config --set channel_priority strict
 
 # install base environment
