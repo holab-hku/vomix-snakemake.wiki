@@ -8,7 +8,7 @@ conda activate vomix
 
 # verify the two essential base tools are running
 snakemake --help
-sra-tools --help 
+efetch --help 
 
 # [IMPORTANT] Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility
 conda config --set channel_priority strict
