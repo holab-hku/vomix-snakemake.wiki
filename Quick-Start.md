@@ -8,8 +8,9 @@ conda config --add channels conda-forge
 conda config --set channel_priority strict
 
 # install base environment
-conda create -n vomix -c conda-forge bioconda::snakemake bioconda/label/cf201901::entrez-direct -y
+conda create -n vomix -c conda-forge bioconda::snakemake -y
 conda activate vomix
+conda install bioconda/label/cf201901::entrez-direct perl-io-socket-ssl perl-net-ssleay perl-lwp-protocol-https
 
 # verify the two essential base tools are running
 snakemake --help
