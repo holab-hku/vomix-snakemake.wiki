@@ -3,7 +3,7 @@
 1. Install the vOMIX-MEGA base environment
 ```bash
 # install base environment
-conda create -n vomix -c conda-forge -c bioconda snakemake bioconda/label/cf201901::sra-tools
+conda create -n vomix -c conda-forge -c bioconda snakemake bioconda/label/cf201901::sra-tools -y
 conda activate vomix
 
 # verify the two essential base tools are running
