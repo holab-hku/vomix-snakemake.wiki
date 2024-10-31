@@ -6,7 +6,6 @@
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
-conda config --set channel_priority strict
 
 # install base environment
 conda create -n vomix -c conda-forge bioconda::snakemake bioconda/label/cf201901::entrez-direct -y
