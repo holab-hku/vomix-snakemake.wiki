@@ -6,8 +6,10 @@
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
+conda update -n base -c defaults conda # update conda
 
 # install base environment
+
 conda create -n vomix -c conda-forge -c bioconda snakemake biopython -y
 conda activate vomix
 
