@@ -3,13 +3,13 @@
 1. Install the vOMIX-MEGA base environment
 ```bash
 # [IMPORTANT] Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility
+# Update conda for snakemake compatibility
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
 conda update -n base -c defaults conda
 
 # install base environment
-
 conda create -n vomix -c conda-forge -c bioconda snakemake biopython -y
 conda activate vomix
 
