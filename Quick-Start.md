@@ -11,7 +11,7 @@ conda config --set channel_priority strict
 conda update -n base -c defaults conda
 
 # Install base environment
-conda create -n vomix -c conda-forge -c bioconda snakemake biopython -y
+conda create -n vomix -c conda-forge snakemake biopython -y
 conda activate vomix
 
 # Verify the two essential base tools are running
