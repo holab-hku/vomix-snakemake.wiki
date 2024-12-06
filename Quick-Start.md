@@ -15,7 +15,7 @@ conda create -n vomix -c conda-forge snakemake biopython -y # does not include c
 conda activate vomix
 
 # Verify the two essential base tools are running
-snakemake --help
+snakemake -v
 ```
 
 2. Download the GitHub repository 
