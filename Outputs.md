@@ -5,7 +5,7 @@
 * 🦠 Viral Taxonomy 
 * 🦠 Viral Host Analysis
 * 🦠 Viral Metabolism 
-* 🦠 Viral Abundance
+* 🦠 Viral Community
 * 🧫 Prokaryotic Community 
 * 🧫 Prokaryotic Binning
 * 🧫 Prokaryotic Metabolism
