@@ -15,41 +15,35 @@
 * 📑 .vomix Directory
 
 
-### Introduction
-
-Since vOMIX-MEGA is a large pipeline, a tidy and accessible file structure was necessary! All output files are sorted according to the `--config outdir="results/"` user input from the command line. Here we will break down the structural output of each of the modules. For analyzing the same data, snakemake uses this structure to check if certain analyses have been performed, so please make sure NOT to delete or alter any file names. 
-
 ### General Output Structure
-Outdir and hierarchal structure
+You can set a relative output directory using the `outdir` configuration in the `config/config.yml` file or pass it on to snakemake as `--config outidr="results"`. By default, `./results/` is used. All outputs of vOMIX-MEGA will be written in a structured, hierarchal manner, relative to this directory. 
+
+```bash 
+{OUTDIR}
+├── {MODULE NAME}
+│   └── viral
+│       ├── benchmarks # Stores all benchmarking parameters 
+│       ├── logs # Keeps all the most recent logs for jobs
+│       ├── samples # Sample-based analysis is done here
+│       ├── assemblies # Assembly-based analysis is done here
+│       ├── intermediates # Any intermediate analysis is stored here
+│       └── tmp # All temporary files are stored here and deleted upon the completion of the module
+│   └── prokaryotic
+│       └── output
+│       ├── benchmarks
+│       ├── logs
+│       ├── samples
+│       ├── assemblies
+│       ├── intermediates
+│       └── tmp
+```
+At times where appropriate, instead of `viral` and `prokaryotic` folders, the name of the software is used (e.g. `megahit` and `SPAdes`), or no parent directory is used. 
+
+Since vOMIX-MEGA is a large pipeline, a tidy and accessible file structure was necessary! Here we will break down the main output files for each module, not including the `tmp`, `log`, and `benchmarks` directories that are universal to all modules. 
 
 ### 🛠️ Pre-processing
+The pre-processing module can either be done with host-decontamination, or without. The final outputs of the module are 
 ```bash
-├── samples # Output files for INDIVIDUAL samples
-│   ├── {SAMPLE_ID}
-│   │   ├── {SAMPLE_ID}_R1.fastq.gz	# Symbolic link to the forward raw sequences either downloaded or by user input
-│   │   ├── {SAMPLE_ID}_R2.fastq.gz	# Symbolic link to the reverse raw sequences either downloaded or by user input
-│   │   ├── output                     
-│   │   │   ├── {SAMPLE_ID}_R1_cut.trim.filt.fastq.gz	# Quality Control + Host Clean Up [optional] forward reads
-│   │   │   ├── {SAMPLE_ID}_cut.trim.filt.nodecontam.fastq.gz	# Quality Control + Host Clean Up [optional] forward reads
-│   │   │   ├── {SAMPLE_ID}_cut.trim.filt.fastq.gz	# Quality Control + Host Clean Up [optional] reverse reads
-│   │   │   └── {SAMPLE_ID}_cut.trim.filt.nodecontam.fastq.gz	# Quality Control + Host Clean Up [optional] reverse reads
-│   │   ├── report.fastp.html		# HTML output of MultiQC evaluating pre-processing results
-│   │   └── report.fastp.json		# JSON output of MultiQC evaluating pre-processing results
-│   ├── {SAMPLE_ID}
-│   ├── {SAMPLE_ID}
-│   .
-├── reports	# Reports generated that summarise the pre-processing with data
-│   ├── preprocess_report.html	# HTML output of MultiQC evaluating pre-processing results
-│   ├── preprocess_report_data	# Data output of MultiQC evaluating pre-processing results
-│   │   ├── multiqc_citations.txt
-│   │   ├── multiqc_data.json
-│   │   ├── multiqc_fastp.txt
-│   │   ├── multiqc_general_stats.txt
-│   │   ├── multiqc.log
-│   │   └── multiqc_sources.txt
-│   └── library_size_stats.csv	# Library size summary of all raw reads
-├── logs	# Directory with all log files which include standard errors. 
-└── tmp	        # Where all temporary analysis is done. By default $TMPDIR. 
 ```
 
 ADD NOTE ABOUT HOST DECONTAMINATION
