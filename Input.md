@@ -1,5 +1,5 @@
 # Table of Contents
 
-### sample_list.tsv
-### config['fasta']
-### config['fastadir']
+### 1. sample_list.tsv
+### 2. config['fasta']
+### 3. config['fastadir']
