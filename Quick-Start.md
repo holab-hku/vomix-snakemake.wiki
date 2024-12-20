@@ -72,7 +72,7 @@ snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" 
 snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-##### 🧫 Prokaryotic Modules [Optional]
+#### 🧫 Prokaryotic Modules [Optional]
 ```bash
 # Prokaryotic Community - prok-community.smk
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
