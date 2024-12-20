@@ -45,7 +45,7 @@ snakemake --config \
 
 vOMIX-MEGA is a beast of a pipeline. Each module can be used individually or with the "End-to-End". The modules are wrapped up in one or multiple Snakemake `.smk` files stored in the `workflow/rules/` directory. You can edit their parameters users the `--config` parameter in the `snakemake --config` command, or directly change the code of each module if you are an advanced user.
 
-##### Pre-processing & Assembly Modules
+#### 🛠 Pre-processing & Assembly Modules
 ```bash
 # Pre-processing Module - preprocess.smk
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -54,7 +54,7 @@ snakemake --config module="preprocess" outdir="sample/results" datadir="sample/f
 snakemake --config module="assembly" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-##### Viral Modules
+#### 🦠 Viral Modules
 ```bash
 # Viral Contig Identification - viral-identify.smk
 snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -72,7 +72,7 @@ snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" 
 snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-##### Prokaryotic Modules [Optional]
+##### 🧫 Prokaryotic Modules [Optional]
 ```bash
 # Prokaryotic Community - prok-community.smk
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -85,7 +85,7 @@ snakemake --config module="prok-annotate" outdir="sample/results" datadir="sampl
 
 ```
 
-##### Utility Modules
+#### ⚙️ Utility Modules
 ```bash
 # Clustering Fast - clustering-fast.smk
 # CheckV PyHMMMER - checkv-pyhmmer.smk
