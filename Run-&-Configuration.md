@@ -1,7 +1,8 @@
 # Table of Contents
+
 * 🛠️ Pre-processing
 * 🛠️ Assembly & Co-assembly 
-* 🦠 Viral Contig Identification 
+* 🦠 Viral Identify 
 * 🦠 Viral Taxonomy 
 * 🦠 Viral Host Analysis
 * 🦠 Viral Metabolism 
@@ -10,6 +11,9 @@
 * 🧫 Prokaryotic Binning
 * 🧫 Prokaryotic Metabolism
 * 💻 End-to-end 
+* ⚙️ Cluster Fast
+* ⚙️ CheckV PyHMMER
+* ⚙️ Viral Benchmark Tools
 
 ### config.yml 
 All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--configfile config.yml` parameter. 
