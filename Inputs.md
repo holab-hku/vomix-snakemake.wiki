@@ -1,5 +1,87 @@
-# Table of Contents
+## vOMIX-MEGA Inputs: A Comprehensive Guide
 
-### sample_list.tsv
-### config['fasta']
-### config['fastadir']
+
+vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations.
+
+***
+
+### 1. Sample List (`sample_list.tsv`)
+**Quick Run**
+```bash
+snakemake --config \
+    module="end-to-end" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+
+```
+The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assemblies. It is a tab-delimited file with four main columns:
+
+- **sample_id:** The name of the sample
+- **accession:** The SRA accession to the sample for downloading (if not locally available)
+- **assembly:** The assembly name (if using co-assembly or mix-assembly)
+- **R1:** The path to the local forward read of raw FASTQ files (if locally available)
+- **R2:** The path to the local reverse read of raw FASTQ files (if locally available)
+
+**Data Directory:**
+
+You must use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
+
+**Example 1: Remotely Downloaded Samples**
+
+```tsv
+sample_id       accession       assembly        R1      R2
+        SRR5898936
+        SRR5898937
+        SRR5898934
+```
+
+vOMIX-MEGA will automatically download paired-end files and retrieve all metadata from NCBI. This is the preferred approach for rapid analysis.
+
+**Example 2: Remotely Downloaded Co-assemblies**
+
+```tsv
+sample_id       accession       assembly        R1      R2
+        DRR093002       mouse-A
+        DRR093003       mouse-A
+        SRR7716469      mouse-B
+        SRR7716465      mouse-B
+        SRR7716471      mouse-B
+        SRR5716301      mouse-C
+        SRR5716302      mouse-C
+```
+
+To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
+
+**Example 3: Locally Stored Files**
+
+```tsv
+sample_id       accession       assembly        R1      R2
+Sample-A
+Sample-B
+Sample-C
+WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        Sample-D_whatevername2.fastq.gz
+      SRR7716469
+```
+
+For local files, you can either:
+
+1. Provide full file paths in the R1 and R2 columns of `sample_list.tsv`.
+2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
+
+In the example above, you can either directly provide the path to your reads or use the `<sample_id>_{1,2}.fastq.gz` format in your `--config datadir="./fastq"` configuration. If using the latter approach, remote files will be automatically downloaded and adopt the same naming system.
+***
+
+
+### 2. Single Sample FASTA Sequences (`config['fasta']`
+
+***
+
+### 3. Multi-sample FASTA Directory (`config['fastadir']`)
+
+
+### Further Information:
+
+For detailed specifications and examples of each input format, please consult the official vOMIX-MEGA documentation.
