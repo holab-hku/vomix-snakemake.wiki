@@ -26,7 +26,7 @@ cd vOMIX-MEGA
 You will run all your commands from this directory, but the input and output file paths can be customized to be anywhere!
 
 
-# Simple End-to-End Usage
+### Simple End-to-End Usage
 
 ```bash 
 snakemake --config \
@@ -41,12 +41,11 @@ snakemake --config \
 
 
 
-# Default Modular Usage 
+### Default Modular Usage 
 
 vOMIX-MEGA is a beast of a pipeline. Each module can be used individually or with the "End-to-End". The modules are wrapped up in one or multiple Snakemake `.smk` files stored in the `workflow/rules/` directory. You can edit their parameters users the `--config` parameter in the `snakemake --config` command, or directly change the code of each module if you are an advanced user.
 
-vOMIX-MEGA Modules
-#### Pre-processing & Assembly Modules
+##### Pre-processing & Assembly Modules
 ```bash
 # Pre-processing Module - preprocess.smk
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -55,7 +54,7 @@ snakemake --config module="preprocess" outdir="sample/results" datadir="sample/f
 snakemake --config module="assembly" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-#### Viral Modules
+##### Viral Modules
 ```bash
 # Viral Contig Identification - viral-identify.smk
 snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -73,7 +72,7 @@ snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" 
 snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-#### Prokaryotic Modules [Optional]
+##### Prokaryotic Modules [Optional]
 ```bash
 # Prokaryotic Community - prok-community.smk
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -97,15 +96,15 @@ snakemake --config module="prok-annotate" outdir="sample/results" datadir="sampl
 While vOMIX-MEGA is made for rapid viral analysis, we offer comprehensive support in the prokaryotic area. 
 
 
-# Advanced Usage
+### Advanced Usage
 Almost every parameter in the vOMIX-MEGA pipeline can be customized using the `config/config.yml` file or the `--config` flag in the command line. To read the full advance guide, visit our page. 
 
-### Alternative Input
+##### Alternative Input
 
 By default, vOMIX-MEGA checks for the following types of input:
 ```bash
 ```
-### Cluster Usage
+##### Cluster Usage
 ```bash
 # Slurm Use
 # General Cluster
