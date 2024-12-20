@@ -6,7 +6,7 @@ vOMIX-MEGA employs three distinct input formats tailored to its diverse modules.
 ***
 
 ### 1. Sample List (`sample_list.tsv`)
-**Quick Run**
+**Example Use**
 ```bash
 snakemake --config \
     module="end-to-end" \
@@ -15,7 +15,6 @@ snakemake --config \
     samplelist="sample/sample_list.tsv" \
     cores=4 \
     --use-conda -j 4
-
 ```
 The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assemblies. It is a tab-delimited file with four main columns:
 
@@ -72,14 +71,39 @@ For local files, you can either:
 2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
 
 In the example above, you can either directly provide the path to your reads or use the `<sample_id>_{1,2}.fastq.gz` format in your `--config datadir="./fastq"` configuration. If using the latter approach, remote files will be automatically downloaded and adopt the same naming system.
+
 ***
 
+### 2. Single Sample FASTA Sequences (`config['fasta']`)
+**Example Use**
+```bash
+snakemake --config \
+    module="checkv-pyhmmer" \
+    outdir="sample/results" \
+    fasta="sample/contigs/phage.fa" \    # points to valid fasta file for analysis
+    cores=4 \
+    --use-conda -j 4
+```
 
-### 2. Single Sample FASTA Sequences (`config['fasta']`
 
 ***
 
 ### 3. Multi-sample FASTA Directory (`config['fastadir']`)
+**Example Use**
+```bash
+snakemake --config \
+    module="viral-identify" \
+    outdir="sample/results" \
+    fastadir="sample/contigs" \   # points to valid fasta file for analysis
+    cores=4 \
+    --use-conda -j 4
+```
+For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your own assembly software and aiming to identify viral contigs within assembled sequences.
+
+To facilitate this process, simply consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
+
+
+***
 
 
 ### Further Information:
