@@ -46,38 +46,53 @@ snakemake --config \
 vOMIX-MEGA is a beast of a pipeline. Each module can be used individually or with the "End-to-End". The modules are wrapped up in one or multiple Snakemake `.smk` files stored in the `workflow/rules/` directory. You can edit their parameters users the `--config` parameter in the `snakemake --config` command, or directly change the code of each module if you are an advanced user.
 
 vOMIX-MEGA Modules
-
-### Viral Modules
+#### Pre-processing & Assembly Modules
 ```bash
 # 1) Pre-processing Module - preprocess.smk
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
 # 2) Assembly - assembly.smk
 snakemake --config module="assembly" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+```
 
-# 3) Viral Contig Identification - viral-contigident.smk
-snakemake --config module="viral-contigident" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+#### Viral Modules
+```bash
+# 1) Viral Contig Identification - viral-identify.smk
+snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 4) Viral Quantification - abundance.smk
+# 2) Viral Quantification - viral-community.smk
 snakemake --config module="abundance" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 5) Viral Taxonomy - taxonomy.smk
+# 3) Viral Taxonomy - viral-taxonomy.smk
 snakemake --config module="taxonomy" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 6) Viral Host Analysis - host.smk
+# 6) Viral Host Analysis - viral-host.smk
 snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 7) Viral Metabolism - metabolism.smk 
+# 7) Viral Metabolism - viral-metabolism.smk 
 snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-### Prokaryotic Modules [Optional]
+#### Prokaryotic Modules [Optional]
 ```
-1) Prokaryotic Binning
-2) Integrated Prokaryotic Binning + Viral Host Analysis
-3) Prokaryotic Metabolic Pathway Analysis 
-4) MetaPhlAn4 Prokaryotic Community Analysis
+# 1) Prokaryotic Community
+snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+
+# 2) Prokaryotic Binning
+snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+
+# 3) Prokaryotic Annotate 
+snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+
 ```
+
+#### Utility Modules
+```bash
+# 1) Clustering Fast
+# 2) CheckV PyHMMMER
+# 3) Viral Benchmark Tools
+```
+
 
 While vOMIX-MEGA is made for rapid viral analysis, we offer comprehensive support in the prokaryotic area. 
 
