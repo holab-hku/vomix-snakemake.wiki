@@ -48,49 +48,49 @@ vOMIX-MEGA is a beast of a pipeline. Each module can be used individually or wit
 vOMIX-MEGA Modules
 #### Pre-processing & Assembly Modules
 ```bash
-# 1) Pre-processing Module - preprocess.smk
+# Pre-processing Module - preprocess.smk
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 2) Assembly - assembly.smk
+# Assembly - assembly.smk
 snakemake --config module="assembly" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
 #### Viral Modules
 ```bash
-# 1) Viral Contig Identification - viral-identify.smk
+# Viral Contig Identification - viral-identify.smk
 snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 2) Viral Quantification - viral-community.smk
+# Viral Quantification - viral-community.smk
 snakemake --config module="abundance" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 3) Viral Taxonomy - viral-taxonomy.smk
+# Viral Taxonomy - viral-taxonomy.smk
 snakemake --config module="taxonomy" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 6) Viral Host Analysis - viral-host.smk
+# Viral Host Analysis - viral-host.smk
 snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 7) Viral Metabolism - viral-metabolism.smk 
+# Viral Metabolism - viral-metabolism.smk 
 snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
 #### Prokaryotic Modules [Optional]
-```
-# 1) Prokaryotic Community
+```bash
+# Prokaryotic Community - prok-community.smk
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 2) Prokaryotic Binning
+# Prokaryotic Binning - prok-binning.smk
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
-# 3) Prokaryotic Annotate 
+# Prokaryotic Annotate - prok-annotate.smk
 snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
 ```
 
-#### Utility Modules
+##### Utility Modules
 ```bash
-# 1) Clustering Fast
-# 2) CheckV PyHMMMER
-# 3) Viral Benchmark Tools
+# Clustering Fast - clustering-fast.smk
+# CheckV PyHMMMER - checkv-pyhmmer.smk
+# Viral Benchmark Tools - viral-benchmark.smk
 ```
 
 
