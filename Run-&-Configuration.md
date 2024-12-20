@@ -51,7 +51,6 @@ preprocess:
         dwnldparams : ""    || Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump
         pigzparams: ""      || Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz
         fastpparams: ""     || Parameters to pass on fastp software https://github.com/OpenGene/fastp
-
         hostileparams: ""   || Parameters for hostile decontamination https://github.com/bede/hostile
         hostilealigner: "minimap2"    || Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) 
         alignerparams: "-x sr"        || PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads
