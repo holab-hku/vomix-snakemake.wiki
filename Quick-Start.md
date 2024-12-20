@@ -60,16 +60,16 @@ snakemake --config module="assembly" outdir="sample/results" datadir="sample/fas
 snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
 # Viral Quantification - viral-community.smk
-snakemake --config module="abundance" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 
 # Viral Taxonomy - viral-taxonomy.smk
-snakemake --config module="taxonomy" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+snakemake --config module="viral-taxonomy" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
+
+# Viral Metabolism - viral-metabolism.smk 
+snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4
 
 # Viral Host Analysis - viral-host.smk
 snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
-
-# Viral Metabolism - viral-metabolism.smk 
-snakemake --config module="metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
 #### 🧫 Prokaryotic Modules [Optional]
