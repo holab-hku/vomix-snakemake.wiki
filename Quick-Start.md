@@ -1,5 +1,3 @@
-# Quick Start 
-
 1. Install the vOMIX-MEGA base environment
 ```bash
 # Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility [IMPORTANT]
