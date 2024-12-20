@@ -20,7 +20,7 @@ Alternatively, you can pass individual parameters to snakemake using the `--conf
 
 ### 🛠️ Pre-processing
 
-#### Quick Run
+##### Quick Run
 ```
 snakemake --config \
     module="preprocess" \
@@ -30,8 +30,8 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
-#### Host Decontamination [Optional]
-#### Generating Custom Host Index 
+##### Host Decontamination [Optional]
+##### Generating Custom Host Index 
 
 ### 🛠️ Assembly & Co-assembly
 #### Quick Run
