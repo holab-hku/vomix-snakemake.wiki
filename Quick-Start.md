@@ -1,4 +1,11 @@
-1. Install the vOMIX-MEGA base environment
+## vOMIX-MEGA: End-to-End Metagenomics Analysis Pipeline
+
+vOMIX-MEGA is a comprehensive metagenomics analysis pipeline designed for high-throughput sequencing data. It offers a modular approach, allowing users to run specific modules or the entire pipeline in an end-to-end fashion.
+
+### Installation and Setup
+
+**1. Install the vOMIX-MEGA base environment:**
+
 ```bash
 # Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility [IMPORTANT]
 conda config --add channels bioconda
@@ -16,15 +23,13 @@ conda activate vomix
 snakemake -v
 ```
 
-2. Download the GitHub repository 
+**2. Download the GitHub repository:**
+
 ```bash
 # clone from GitHub
 git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
 ```
-
-You will run all your commands from this directory, but the input and output file paths can be customized to be anywhere!
-
 
 ### Simple End-to-End Usage
 
@@ -37,15 +42,15 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
-> NOTE: Conda environments for each module will be installed manually at the beginning of the command. Databases will be downloaded for each software automatically before the command is run. To check out the full documentation for each module visit our full wiki.  
 
+**Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
 
+### Default Modular Usage
 
-### Default Modular Usage 
+Each module in vOMIX-MEGA can be used independently or in combination with other modules. The modules are defined in Snakemake `.smk` files located in the `workflow/rules/` directory. You can customize their parameters using the `--config` flag in the `snakemake --config` command or directly modify the code of each module.
 
-vOMIX-MEGA is a beast of a pipeline. Each module can be used individually or with the "End-to-End". The modules are wrapped up in one or multiple Snakemake `.smk` files stored in the `workflow/rules/` directory. You can edit their parameters users the `--config` parameter in the `snakemake --config` command, or directly change the code of each module if you are an advanced user.
+#### Pre-processing & Assembly Modules
 
-#### 🛠 Pre-processing & Assembly Modules
 ```bash
 # Pre-processing Module - preprocess.smk
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -54,7 +59,8 @@ snakemake --config module="preprocess" outdir="sample/results" datadir="sample/f
 snakemake --config module="assembly" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-#### 🦠 Viral Modules
+#### Viral Modules
+
 ```bash
 # Viral Contig Identification - viral-identify.smk
 snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -72,7 +78,8 @@ snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sa
 snakemake --config module="host" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
 ```
 
-#### 🧫 Prokaryotic Modules [Optional]
+#### Prokaryotic Modules (Optional)
+
 ```bash
 # Prokaryotic Community - prok-community.smk
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" cores=4 --use-conda -j 4 
@@ -85,25 +92,29 @@ snakemake --config module="prok-annotate" outdir="sample/results" datadir="sampl
 
 ```
 
-#### ⚙️ Utility Modules
+#### Utility Modules
+
 ```bash
 # Clustering Fast - clustering-fast.smk
 # CheckV PyHMMMER - checkv-pyhmmer.smk
 # Viral Benchmark Tools - viral-benchmark.smk
 ```
 
-
-
 ### Advanced Usage
-Almost every parameter in the vOMIX-MEGA pipeline can be customized using the `config/config.yml` file or the `--config` flag in the command line. To read the full advance guide, visit our page. 
 
-##### Alternative Input
+vOMIX-MEGA offers extensive customization options through the `config/config.yml` file or the `--config` flag. For detailed instructions, please refer to the advanced guide on the project page.
 
-By default, vOMIX-MEGA checks for the following types of input:
-```bash
+### Alternative Input
+
+vOMIX-MEGA supports various input formats, including:
+
 ```
-##### Cluster Usage
-```bash
-# Slurm Use
-# General Cluster
 ```
+
+### Cluster Usage
+
+vOMIX-MEGA can be run on different cluster environments, including Slurm and generic clusters. Refer to the documentation for specific instructions.
+
+## Conclusion
+
+vOMIX-MEGA provides a powerful and flexible platform for metagenomics analysis. Its modular structure and extensive customization options make it suitable for various research projects and data types.
