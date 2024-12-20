@@ -33,24 +33,112 @@ snakemake --config \
 #### Host Decontamination [Optional]
 #### Generating Custom Host Index 
 
-
 ### 🛠️ Assembly & Co-assembly
-
-### 🦠 Viral Contig Identification
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
+### 🦠 Viral Identify
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🦠 Viral Taxonomy
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🦠 Viral Host Analysis
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🦠 Viral Metabolism
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🦠 Viral Abundance
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🧫 Prokaryotic Community
-
-### 🧫 Prokaryotic Binning
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
+### 🧫 Prokaryotic Binning#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 🧫 Prokaryotic Metabolism
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
 ### 💻 End-to-end 
-
+#### Quick Run
+```
+snakemake --config \
+    module="preprocess" \
+    outdir="sample/results" \
+    datadir="sample/fastq" \
+    samplelist="sample/sample_list.tsv" \
+    cores=4 \
+    --use-conda -j 4
+```
