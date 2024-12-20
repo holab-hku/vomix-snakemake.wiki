@@ -1,7 +1,15 @@
 ## Quick Start
+vOMIX-MEGA is a big pipeline, and we know it can feel intimidating, but we'd like to show you otherwise! (vOMIX-MEGA is here to make everything simple to use while maintaining full freedom to tune parameters to your liking). To have a quick start on your analysis, you need to: 
 
-***
-### Installation and Setup
+1. Install vOMIX-MEGA
+2. Configure a `sample_list.tsv` file 
+3. Start your end-to-end viral metagenomic analysis!
+
+> NOTE: The `sample_list.tsv` can take SRA accessions and automatically do the downloading and processing for you!
+
+
+
+## Installation and Setup
 
 **1. Install the vOMIX-MEGA base environment:**
 
