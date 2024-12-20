@@ -37,7 +37,7 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
-NOTE: Conda environments for each module will be installed manually at the beginning of the command. Databases will be downloaded for each software automatically before the command is run. To check out the full documentation for each module visit our full wiki.  
+> NOTE: Conda environments for each module will be installed manually at the beginning of the command. Databases will be downloaded for each software automatically before the command is run. To check out the full documentation for each module visit our full wiki.  
 
 
 
