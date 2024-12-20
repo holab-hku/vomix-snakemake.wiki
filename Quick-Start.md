@@ -93,8 +93,6 @@ snakemake --config module="prok-annotate" outdir="sample/results" datadir="sampl
 ```
 
 
-While vOMIX-MEGA is made for rapid viral analysis, we offer comprehensive support in the prokaryotic area. 
-
 
 ### Advanced Usage
 Almost every parameter in the vOMIX-MEGA pipeline can be customized using the `config/config.yml` file or the `--config` flag in the command line. To read the full advance guide, visit our page. 
