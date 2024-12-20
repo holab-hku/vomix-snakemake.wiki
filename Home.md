@@ -1,7 +1,6 @@
-## vOMIX-MEGA: End-to-End Metagenomics Analysis Pipeline
+## Quick Start
 
-vOMIX-MEGA is a comprehensive metagenomics analysis pipeline designed for high-throughput sequencing data. It offers a modular approach, allowing users to run specific modules or the entire pipeline in an end-to-end fashion.
-
+***
 ### Installation and Setup
 
 **1. Install the vOMIX-MEGA base environment:**
@@ -30,7 +29,7 @@ snakemake -v
 git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
 ```
-
+***
 ### Simple End-to-End Usage
 
 ```bash 
@@ -45,7 +44,8 @@ snakemake --config \
 
 **Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
 
-### Default Modular Usage
+***
+### Modular Usage
 
 Each module in vOMIX-MEGA can be used independently or in combination with other modules. The modules are defined in Snakemake `.smk` files located in the `workflow/rules/` directory. You can customize their parameters using the `--config` flag in the `snakemake --config` command or directly modify the code of each module.
 
@@ -100,6 +100,7 @@ snakemake --config module="prok-annotate" outdir="sample/results" datadir="sampl
 # Viral Benchmark Tools - viral-benchmark.smk
 ```
 
+***
 ### Advanced Usage
 
 vOMIX-MEGA offers extensive customization options through the `config/config.yml` file or the `--config` flag. For detailed instructions, please refer to the advanced guide on the project page.
@@ -114,7 +115,3 @@ vOMIX-MEGA supports various input formats, including:
 ### Cluster Usage
 
 vOMIX-MEGA can be run on different cluster environments, including Slurm and generic clusters. Refer to the documentation for specific instructions.
-
-## Conclusion
-
-vOMIX-MEGA provides a powerful and flexible platform for metagenomics analysis. Its modular structure and extensive customization options make it suitable for various research projects and data types.
