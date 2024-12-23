@@ -13,8 +13,8 @@ vOMIX-MEGA employs three distinct input formats tailored to its diverse modules.
 snakemake --config \
     module="end-to-end" \
     outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
+    datadir="sample/fastq" \    # Points to data directory where pair end files exist or will be downloaded
+    samplelist="sample/sample_list.tsv" \    # Points to valid sample_list.tsv file
     cores=4 \
     --use-conda -j 4
 ```
@@ -94,7 +94,7 @@ snakemake --config \
 snakemake --config \
     module="viral-identify" \
     outdir="sample/results" \
-    fastadir="sample/contigs" \   # points to valid fasta file for analysis
+    fastadir="sample/contigs" \   # points to valid directory with fasta files file for analysis
     cores=4 \
     --use-conda -j 4
 ```
