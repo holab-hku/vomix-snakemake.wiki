@@ -42,19 +42,17 @@ cd vOMIX-MEGA
 ***
 ### 2. Configure a `sample_list.tsv` file
 
-```bash 
-snakemake --config \
-    module="end-to-end" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+```tsv 
+sample_id       accession       assembly        R1      R2
+        SRR5898936
+        SRR5898937
+        SRR5898934
 ```
-
-**Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
+The sample_list.tsv is a tab-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our inputs page. 
 
 ***
 ### 3. Start your end-to-end viral metagenomic analysis!
 
-All processes are handled by the pipeline. 
+The pipeline handles all processes. 
+
+**Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
