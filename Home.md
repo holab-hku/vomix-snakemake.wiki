@@ -53,17 +53,17 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ***
 ### 3. Start your end-to-end viral metagenomic analysis!
 ```bash
-snakemake --config \
-    module="preprocess" \
+snakemake \
+    --configfile workflow/config.yml
+    --config module="preprocess" \
     decontam-host=False \
     outdir="sample/results" \
-    datadir="sample/fastq" \
     datadir="sample/fastq" \
     samplelist="sample/sample_list.tsv" \
     cores=4 \
     --use-conda -j 4
 ```
 
-The pipeline handles all processes. To run on a cluster, you an visit XXXX for detailed setup guide. To change the configuration of the pipeline, you may change the `config.yml` file 
+The pipeline handles all processes. To run on a cluster, you can visit XXXX for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit XXXX for a detailed run and configuration explanation. 
 
 **Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
