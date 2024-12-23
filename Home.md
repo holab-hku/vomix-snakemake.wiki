@@ -66,4 +66,4 @@ snakemake \
 
 The pipeline handles all processes. To run on a cluster, you can visit XXXX for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit XXXX for a detailed run and configuration explanation. 
 
-**Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
+> **Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
