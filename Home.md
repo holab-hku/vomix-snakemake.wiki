@@ -62,10 +62,10 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 
 ```bash
 snakemake -n \                              # Dry-run flag
-    --use-conda \
-    --configfile config/config.yml \
-    --config module="end-to-end" \          # Performs full end-to-end viral analysis
-    decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
+--use-conda \
+--configfile config/config.yml \
+--config module="end-to-end" \          # Performs full end-to-end viral analysis
+decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
     outdir="sample/results" \               # Directory in which results will be written 
     datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
     samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
