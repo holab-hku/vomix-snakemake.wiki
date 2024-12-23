@@ -1,11 +1,11 @@
 ## Quick Start
-vOMIX-MEGA is a big pipeline, and we know it can feel intimidating, but we'd like to show you otherwise! vOMIX-MEGA is in fact here to make everything simple, remove tedious ad-hoc coding, speedg up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking). To have a quick start on your analysis, you need to: 
+vOMIX-MEGA is a big pipeline, and we know it can feel intimidating, but we'd like to show you otherwise! vOMIX-MEGA is in fact here to make everything simple, remove tedious ad-hoc coding, speed up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking). To have a quick start on your analysis, you need to: 
 
 1. **Install vOMIX-MEGA**
 2. **Configure a `sample_list.tsv` file**
 3. **Start your end-to-end viral metagenomic analysis!**
 
-> NOTE: The `sample_list.tsv` can take SRA accessions and automatically do the downloading and processing for you!
+> NOTE: The `sample_list.tsv` takes SRA accessions and automatically downloads and processes the data for you!
 
 ***
 
@@ -37,6 +37,13 @@ snakemake -v
 git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
 ```
+
+**1.3 Setup conda environments [Optional]**
+```
+snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-create-envs-only
+```
+> Conda environments are setup by default when running specific modules
+
 ***
 ### 2. Configure a `sample_list.tsv` file
 
@@ -50,6 +57,24 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 
 ***
 ### 3. Start your end-to-end viral metagenomic analysis!
+
+**3.1 Dry-run to check which analysis steps will be performed:**
+
+```bash
+snakemake -n \                              # Dry-run flag
+    --use-conda \
+    --configfile config/config.yml \
+    --config module="end-to-end" \          # Performs full end-to-end viral analysis
+    decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
+    outdir="sample/results" \               # Directory in which results will be written 
+    datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
+    samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
+    cores=4 \                               # Maximum number of CPUs to use in total 
+    -j 4                                    # Maximum number of jobs to assign 
+```
+
+**3.2 Run your pipeline: **
+
 ```bash
 snakemake --use-conda \
     --configfile config/config.yml \
@@ -61,6 +86,7 @@ snakemake --use-conda \
     cores=4 \                               # Maximum number of CPUs to use in total 
     -j 4                                    # Maximum number of jobs to assign 
 ```
+
 
 The pipeline handles all processes. To run on a cluster, you can visit XXXX for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit XXXX for a detailed run and configuration explanation. 
 
