@@ -54,12 +54,12 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 snakemake --use-conda \
     --configfile config/config.yml \
     --config module="preprocess" \
-    decontam-host=False \                # Flag to decontaminate host, if set to True it will automatically downloads and uses the human-t2t-hla index
-    outdir="sample/results" \            # Directory in which results will be written 
-    datadir="sample/fastq" \             # Directory in which the paired-end fasta files will be downloaded or already reside
-    samplelist="sample/sample_list.tsv" \ # The sample_list.tsv file 
-    cores=4 \                             # Maximum number of CPUs to use in total 
-    -j 4                      # Maximum number of jobs to assign 
+    decontam-host=False \                   # Flag to decontaminate host, if set to True it will automatically downloads and uses the human-t2t-hla index
+    outdir="sample/results" \               # Directory in which results will be written 
+    datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
+    samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
+    cores=4 \                               # Maximum number of CPUs to use in total 
+    -j 4                                    # Maximum number of jobs to assign 
 ```
 
 The pipeline handles all processes. To run on a cluster, you can visit XXXX for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit XXXX for a detailed run and configuration explanation. 
