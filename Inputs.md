@@ -1,11 +1,13 @@
 ## vOMIX-MEGA Inputs: A Comprehensive Guide
 
 
-vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations.
+vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations. The three different inputs are:
+1. [Sample List](#1-sample-list-configsample_listtsv)
+2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
+2. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
 
 ***
-
-### 1. Sample List (`sample_list.tsv`)
+### 1. Sample List (`config[sample_list.tsv]`)
 **Example Use**
 ```bash
 snakemake --config \
@@ -23,10 +25,8 @@ The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assem
 - **assembly:** The assembly name (if using co-assembly or mix-assembly)
 - **R1:** The path to the local forward read of raw FASTQ files (if locally available)
 - **R2:** The path to the local reverse read of raw FASTQ files (if locally available)
-
-**Data Directory:**
-
-You must use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
+ 
+> You can use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
 
 **Example 1: Remotely Downloaded Samples**
 
@@ -74,7 +74,7 @@ In the example above, you can either directly provide the path to your reads or 
 
 ***
 
-### 2. Single Sample FASTA Sequences (`config['fasta']`)
+### 2. Single Sample FASTA Sequence File (`config['fasta']`)
 **Example Use**
 ```bash
 snakemake --config \
