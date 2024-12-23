@@ -54,7 +54,7 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 snakemake --use-conda \
     --configfile config/config.yml \
     --config module="preprocess" \
-    decontam-host=False \                   # Flag to decontaminate host, if set to True it will automatically downloads and uses the human-t2t-hla index
+    decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
     outdir="sample/results" \               # Directory in which results will be written 
     datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
     samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
