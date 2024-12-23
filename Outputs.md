@@ -1,7 +1,7 @@
 # Table of Contents
 * 🛠️ Pre-processing
 * 🛠️ Assembly & Co-assembly 
-* 🦠 Viral Contig Identification 
+* 🦠 Viral Identification 
 * 🦠 Viral Taxonomy 
 * 🦠 Viral Host Analysis
 * 🦠 Viral Metabolism 
