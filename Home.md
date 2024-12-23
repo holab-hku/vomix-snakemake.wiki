@@ -52,7 +52,7 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ### 3. Start your end-to-end viral metagenomic analysis!
 ```bash
 snakemake \
-    --configfile workflow/config.yml
+    --configfile config/config.yml \
     --config module="preprocess" \
     decontam-host=False \
     outdir="sample/results" \
