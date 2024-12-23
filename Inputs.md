@@ -1,6 +1,3 @@
-## vOMIX-MEGA Inputs: A Comprehensive Guide
-
-
 vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations. The three different inputs are:
 1. [Sample List](#1-sample-list-configsample_listtsv)
 2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
