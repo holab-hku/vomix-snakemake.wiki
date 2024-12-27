@@ -52,7 +52,7 @@ snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-crea
 snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=8  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4                                    
 ```
 
-**Usage:**
+Options:
 ```
 --use-conda
     Prompts snakemake to use conda to run environments [Required]
@@ -102,7 +102,7 @@ snakemake --use-conda --configfile config/config.yml --config module="end-to-end
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
 ```
 
-**Usage:**
+Options:
 ```
 --use-conda
     Prompts snakemake to use conda to run environments [Required]
