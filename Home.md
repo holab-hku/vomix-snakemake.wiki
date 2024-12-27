@@ -96,7 +96,7 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ```bash
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
 ```
-**3.2 Run your pipeline: **
+**3.2 Run your pipeline:**
 
 ```bash
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
