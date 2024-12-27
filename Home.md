@@ -7,7 +7,7 @@ vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd 
 
 > NOTE: The `sample_list.tsv` takes SRA accessions and automatically downloads and processes the data for you!
 
-> NOTE: vOMIX-MEGA has been designed to use a maximum of 24Gb of memory regardless of the size of data and number of threads used. That's what makes vOMIX-MEGA awesome. You can even reduce this number by introducing the `--config splits=8` introduced in more detail later.
+> NOTE: vOMIX-MEGA has been designed to use a maximum of 24Gb of memory regardless of the size of data and number of threads used. That's what makes vOMIX-MEGA awesome. You can even reduce this number by introducing the `--config splits=8` which will reduce memory use in expense of computation time. More on that later.
 
 ***
 
