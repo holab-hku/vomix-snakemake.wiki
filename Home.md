@@ -64,15 +64,15 @@ snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=
    Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
 
 --config
-    Adds any configuration parameter to the config.yml file [Optional]
 
     module
         Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+    fasta
+        Single-sample fasta input for analysis. Available only in certain modules. Read more in our docs. 
     outdir
         Select the output directory for hierarchal results formatting || default: "./results"
     splits
-        Splits data into N chunks to reduce memory usage wherever possible || default: 1 
-
+        Splits data into N chunks to reduce memory usage wherever possible || default: 1
 ```
 
 ***
