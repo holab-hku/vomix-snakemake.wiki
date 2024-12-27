@@ -44,12 +44,35 @@ cd vOMIX-MEGA
 ```
 snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-create-envs-only
 ```
-> Conda environments are setup by default when running specific modules
+> Conda environments are set by default when running specific modules
 
 
 **1.4 Test Viral Contig Identification using Sample Data**
 ```bash
-snakemake --use-conda --configfile config/config.yml --config module="viral-identify" outdir="test_res" fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" cores=4 -j 4                                    
+snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=8  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4                                    
+```
+
+**Usage:**
+```
+--use-conda
+    Prompts snakemake to use conda to run environments [Required]
+
+--sdm conda
+    Choose conda as the environment manager [Required]
+
+--cores 
+   Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
+
+--config
+    Adds any configuration parameter to the config.yml file [Optional]
+
+    module
+        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+    outdir
+        Select the output directory for hierarchal results formatting || default: "./results"
+    splits
+        Splits data into N chunks to reduce memory usage wherever possible || default: 1 
+
 ```
 
 ***
@@ -71,30 +94,41 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 **3.1 Dry-run to check which analysis steps will be performed:**
 
 ```bash
-snakemake -n \                              # Dry-run flag
---use-conda \
---configfile config/config.yml \
---config module="end-to-end" \          # Performs full end-to-end viral analysis
-decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
-    outdir="sample/results" \               # Directory in which results will be written 
-    datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
-    samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
-    cores=4 \                               # Maximum number of CPUs to use in total 
-    -j 4                                    # Maximum number of jobs to assign 
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
+```
+Usage Options:
+```
+--use-conda
+    Prompts snakemake to use conda to run environments [Required]
+
+--sdm conda
+    Choose conda as the environment manager [Required]
+
+--cores 
+   Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
+
+--dry-run
+    Dry-run flag. Show all analysis to be done without running anything
+
+--configfile
+    Specify or overwrite the config file of the workflow (see the docs). 
+
+--config 
+
+    decontam-host=False
+        Flag to decontaminate host during pre-processing. If set to True it will automatically downloads and uses the human-t2t-hla index
+    outdir
+        Directory in which results will be written
+    datadir
+        Directory in which the paired-end fasta files will be downloaded or already reside
+    samplelist
+        Specify the sample_list.tsv file with sample information 
 ```
 
 **3.2 Run your pipeline: **
 
 ```bash
-snakemake --use-conda \
-    --configfile config/config.yml \
-    --config module="end-to-end" \          # Performs full end-to-end viral analysis
-    decontam-host=False \                   # Flag to remove host sequences (if any), if set to True it will automatically downloads and uses the human-t2t-hla index
-    outdir="sample/results" \               # Directory in which results will be written 
-    datadir="sample/fastq" \                # Directory in which the paired-end fasta files will be downloaded or already reside
-    samplelist="sample/sample_list.tsv" \   # The sample_list.tsv file 
-    cores=4 \                               # Maximum number of CPUs to use in total 
-    -j 4                                    # Maximum number of jobs to assign 
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
 ```
 
 
