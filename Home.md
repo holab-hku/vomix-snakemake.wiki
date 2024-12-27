@@ -1,11 +1,13 @@
 ## Quick Start
-vOMIX-MEGA is a big pipeline, and we know it can feel intimidating, but we'd like to show you otherwise! vOMIX-MEGA is in fact here to make everything simple, remove tedious ad-hoc coding, speed up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking). To have a quick start on your analysis, you need to: 
+vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd like to show you otherwise! vOMIX-MEGA is here to simplify everything, remove tedious ad-hoc coding, and speed up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking). To have a quick start on your analysis, you need to: 
 
 1. **Install vOMIX-MEGA**
 2. **Configure a `sample_list.tsv` file**
 3. **Start your end-to-end viral metagenomic analysis!**
 
 > NOTE: The `sample_list.tsv` takes SRA accessions and automatically downloads and processes the data for you!
+
+> NOTE: vOMIX-MEGA has been designed to use a maximum of 24Gb of memory regardless of the size of data and number of threads used. That's what makes vOMIX-MEGA awesome. You can even reduce this number by introducing the `--splits 8` to geNomad settings (More on that later!)
 
 ***
 
@@ -44,7 +46,15 @@ snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-crea
 ```
 > Conda environments are setup by default when running specific modules
 
+
+**1.4 Test Viral Contig Identification using Sample Data**
+```bash
+snakemake --use-conda --configfile config/config.yml --config module="viral-identify" outdir="test_res" fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" cores=4 -j 4                                    
+```
+
 ***
+
+
 ### 2. Configure a `sample_list.tsv` file
 
 ```tsv 
