@@ -49,7 +49,7 @@ snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-crea
 
 **1.4 Test Viral Contig Identification using Sample Data**
 ```bash
-snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=8  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4                                    
+snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4                                    
 ```
 
 _Options:_
@@ -72,7 +72,7 @@ _Options:_
     outdir
         Select the output directory for hierarchal results formatting || default: "./results"
     splits
-        Splits data into N chunks to reduce memory usage wherever possible || default: 1
+        Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
 
 ***
