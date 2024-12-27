@@ -96,7 +96,13 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ```bash
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
 ```
-Usage Options:
+**3.2 Run your pipeline: **
+
+```bash
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
+```
+
+**Usage:**
 ```
 --use-conda
     Prompts snakemake to use conda to run environments [Required]
@@ -124,13 +130,6 @@ Usage Options:
     samplelist
         Specify the sample_list.tsv file with sample information 
 ```
-
-**3.2 Run your pipeline: **
-
-```bash
-snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
-```
-
 
 The pipeline handles all processes. To run on a cluster, you can visit XXXX for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit XXXX for a detailed run and configuration explanation. 
 
