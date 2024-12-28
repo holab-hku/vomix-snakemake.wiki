@@ -102,7 +102,7 @@ snakemake --use-conda --configfile config/config.yml --config module="end-to-end
 **3.2 Run your pipeline:**
 
 ```bash
-snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --latency-wait 20
 ```
 
 _Options:_
