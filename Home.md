@@ -49,7 +49,7 @@ snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-crea
 
 **1.4 Test Viral Contig Identification using Sample Data**
 ```bash
-snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4 --latency-wait 20                              
+snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0  fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" -j 4 --latency-wait 20                              
 ```
 
 _Options:_
