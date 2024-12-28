@@ -60,7 +60,7 @@ _Options:_
 --sdm conda
     Choose conda as the environment manager [Required]
 
---latency-wait 20
+--latency-wait
     Wait-time to check for files when they are created. Min 20 seconds for CheckV-PyHMMER
 
 --cores 
@@ -112,6 +112,9 @@ _Options:_
 
 --sdm conda
     Choose conda as the environment manager [Required]
+
+--latency-wait
+    Wait-time to check for files when they are created. Min 20 seconds for CheckV-PyHMMER
 
 --cores 
    Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
