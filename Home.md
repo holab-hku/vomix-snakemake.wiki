@@ -49,7 +49,7 @@ snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-crea
 
 **1.4 Test Viral Contig Identification using Sample Data**
 ```bash
-snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4                                    
+snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0  fasta="sample/contigs/Escherichia_phage_T4_complete_genome.fasta" -j 4 --latency-wait 20                              
 ```
 
 _Options:_
@@ -60,8 +60,11 @@ _Options:_
 --sdm conda
     Choose conda as the environment manager [Required]
 
+--latency-wait 20
+    Wait-time to check for files when they are created. Min 20 seconds for CheckV-PyHMMER
+
 --cores 
-   Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
+   Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In the case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
 
 --config
 
