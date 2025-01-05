@@ -131,66 +131,30 @@ snakemake --config \
 ### 🦠 Viral Metabolism
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
-### 🦠 Viral Abundance
+### 🦠 Viral Community
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 ### 🧫 Prokaryotic Community
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 ### 🧫 Prokaryotic Binning
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 ### 🧫 Prokaryotic Metabolism
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 ### 💻 End-to-end 
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
