@@ -77,11 +77,11 @@ In the example above, you can either directly provide the path to your reads or 
 snakemake --config \
     module="checkv-pyhmmer" \
     outdir="sample/results" \
-    fasta="sample/contigs/phage.fa" \    # points to valid fasta file for analysis
+    fasta="sample/contigs/phage.fa" \    # points to a valid fasta file for analysis
     cores=4 \
     --use-conda -j 4
 ```
-
+Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
 
 ***
 
@@ -95,14 +95,12 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
-For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your own assembly software and aiming to identify viral contigs within assembled sequences.
+For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your assembly software and aiming to identify viral contigs within assembled sequences.
 
-To facilitate this process, simply consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
+To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
 
 
 ***
 
 
 ### Further Information:
-
-For detailed specifications and examples of each input format, please consult the official vOMIX-MEGA documentation.
