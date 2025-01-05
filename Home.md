@@ -13,7 +13,7 @@ vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd 
 
 ### 1. Install vOMIX-MEGA
 
-**1.1 Install the vOMIX-MEGA base environment:**
+_1.1 Install the vOMIX-MEGA base environment:_
 
 ```bash
 # Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility [IMPORTANT]
@@ -32,7 +32,7 @@ conda activate vomix
 snakemake -v
 ```
 
-**1.2 Download the GitHub repository:**
+_1.2 Download the GitHub repository:_
 
 ```bash
 # clone from GitHub
@@ -40,7 +40,7 @@ git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
 ```
 
-**1.3 Test Viral Contig Identification using Sample Data**
+_1.3 Test Viral Contig Identification using Sample Data_
 ```bash
 snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=8  fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" -j 4 --latency-wait 20                              
 ```
@@ -87,12 +87,12 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ***
 ### 3. Start your end-to-end viral metagenomic analysis!
 
-**3.1 Dry-run to check which analysis steps will be performed:**
+_3.1 Dry-run to check which analysis steps will be performed:_
 
 ```bash
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
 ```
-**3.2 Run your pipeline:**
+_3.2 Run your pipeline:_
 
 ```bash
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --latency-wait 20
