@@ -40,14 +40,7 @@ git clone https://github.com/holab-hku/vOMIX-MEGA
 cd vOMIX-MEGA
 ```
 
-**1.3 Setup conda environments [Optional]**
-```
-snakemake --config module="end-to-end" --use-conda --sdm conda -j 1 --conda-create-envs-only
-```
-> Conda environments are set by default when running specific modules
-
-
-**1.4 Test Viral Contig Identification using Sample Data**
+**1.3 Test Viral Contig Identification using Sample Data**
 ```bash
 snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=8  fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" -j 4 --latency-wait 20                              
 ```
