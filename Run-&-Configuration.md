@@ -22,158 +22,103 @@ All the parameters of vOMIX-MEGA are configured using the `config/config.yml` fi
 
 Alternatively, you can pass individual parameters to snakemake using the `--config` flag, which we will demonstrate in this tutorial per module. Even though vOMIX-MEGA is rigorously benchmarked and we use the best standard settings for all modules, we've made it entirely adjustable to your use. 
 
-##### Universal Configuration `config.yml`
-```yaml
-module: "end-to-end"    || Set the module to run vOMIX-MEGA
-workdir : "."           || Set the working directory for Snakefile (We recommend not changing this)
-outdir : "results/"     || Set the relative output directory for depositing all files 
-latest_run : ""         || [Back-end] Annotates the latest run-time of vOMIX-MEGA 
-intermediate: False     || Flag to keep LARGE intermediate files generated during analysis
-cores: 4                || The MAXIMUM cores to use SIMULTANEOUSLY during execution
+_Universal Configuration:_
 ```
+--config
+    module
+        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+    workdir
+        Set the working directory for Snakefile (We recommend not changing this)
+    outdir
+        Select the output directory for hierarchal results formatting || default: "./results"
+    intermediate
+        Flag to keep LARGE intermediate files generated during analysis || default: False
+    splits
+        Splits data into N chunks to reduce memory usage wherever possible || default: 0
+```
+
 
 ### 🛠️ Pre-processing
 
-##### Quick Run
+_Quick Run:_
 ```bash
-snakemake --config \
-    module="preprocess" \
-    decontam-host=False \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
-##### Configuration `config.yml`
-```yaml
-preprocess:
-        dwnldparams : ""    || Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump
-        pigzparams: ""      || Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz
-        fastpparams: ""     || Parameters to pass on fastp software https://github.com/OpenGene/fastp
-        hostileparams: ""   || Parameters for hostile decontamination https://github.com/bede/hostile
-        hostilealigner: "minimap2"    || Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) 
-        alignerparams: "-x sr"        || PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads
-        indexpath: "workflow/database/hostile/human-t2t-hla.fa.gz"    || Path to host contamination 
+_Options:_
 ```
-##### Host Decontamination [Optional]
-##### Generating Custom Host Index 
+--config
+    dwnldparams
+        Parameters for fasterq-dump for downloading from sra tools https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump || default: ""
+    pigzparams
+        Parameters of pigz for compressing downloaded fastq files https://github.com/madler/pigz || default: ""
+    fastpparams
+        Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: ""
+    hostileparams
+        Parameters for hostile decontamination https://github.com/bede/hostile|| default: ""
+    hostilealigner
+        Which mapper to use for host decontamination- bowtie2 or minimap2 (recommended) || default: "minimap2"
+    alignerparams
+        PLEASE DO NOT change the -x sr for minimap2 to make sure it can accurately map short reads || default: "-x sr"
+    indexpath
+        Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
+```
 
 ### 🛠️ Assembly & Co-assembly
-##### Quick Run
+_Quick Run:_
 ```bash
-snakemake --config \
-    module="assembly" \
-    assembler="megahit" \ # or spades
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
-##### Configuration `config.yml`
-```yaml
-assembly:
-        megahit-minlen: 300                  || Minimum length for MEGAHIT to use for contig building
-        megahit-params: "--prune-level 3"    || Extra parameters to hand off to MEGAHIT software https://github.com/voutcn/megahit
-        spades-params: "--meta"              || Extra parameters to hand off to SPAdes software https://github.com/ablab/spades
-        spades-memory: 250                   || Memory in G for SPAdes to use (Will not always apply)
+_Options:_
+```
+--config
+    megahit-minlen
+        Minimum length for MEGAHIT to use for contig building || default: 300
+    megahit-params
+        Extra parameters to hand off to MEGAHIT software https://github.com/voutcn/megahit || default: "--prune-level 3"
+    spades-params
+        Parameters to pass on fastp software https://github.com/OpenGene/fastp || default: "--meta"
+    spades-memory
+        Parameters for hostile decontamination https://github.com/bede/hostile|| default: 250 NUM
 ```
 ### 🦠 Viral Identify
-##### Quick Run
+_Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
-> NOTE: You can alternative input an individual fasta file or a directory of fasta files for this module.
-##### Configuration `config.yml`
-```yaml
-viral-identify:
-        # setup working directories
-        contigfile : ""
-        contigdir : "results/assembly/"
-        dbdir: "workflow/database/"
-        PhaBox2db: "workflow/database/phabox_db_v2"
-        genomaddb: "workflow/database/genomad"
-        virsorter2db: "workflow/database/virsorter2"
-
-        ### PRE-FILTERING 
-
-        # filter applied BEFORE viral contig identification
-        # if it is higher e.g. 1000, it reduces computation time 
-
-        contigminlen: 0
-
-        ### PRIMARY FILTERING 
-
-        # Primary filtering determines which contigs are likely viral from the raw assembly
-        # Hits are used for downstream viral-binning or clustering analysis. This filter is usually less stringent 
-
-        genomadminlen: 1500
-        dvfminlen: 1500
-        phamerminlen: 2000
-
-        genomadparams: "--enable-score-calibration --relaxed"
-        dvfparams: ""
-        phamerparams: ""
-        virsorter2params: ""
-        vfparams: ""
-        genomadcutoff_p: 0.7
-        dvfcutoff_p: 0.7
-        dvfpval_p: 0.05
-        phamercutoff_p: 0.7
-        phamerpred_p: "phage"
-
-        ### SECONDARY FILTERING (Optional)
-
-        # Secondary filtering is turned OFF by default by setting all thresholds to 0 
-        # If you would like to do secondary filtering, you may change the parameters
-
-        # The min score to be considered a "hit" by the consensus viral filtering algorithm
-        # This score is usually more stringent than primary filtering since it determines whether
-        # "Low-completion" and "Not-determined" CheckV sequences should be classified as viral.
-        # Use vomix viral-idenitfy `--viral-binning` flag to reduce number of shorter contigs
-
-        genomadcutoff_s: 0
-        phamercutoff_s: 0
-        dvfcutoff_s: 0
-
-        ### CHECKV-PYHMMER
-        checkv-pyhmmer:
-                checkvinput: "" # if only using CheckV PyHMMER module, use this to indicate input file
-                checkvparams: ""
-        ### CLUSTERING
-        clustering:
-                cdhitpath: "/home/eshekar/pipeline/vomix/workflow/software/cdhit/cd-hit"
-                cdhitparams: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5"
-                vOTUani: 95
-                vOTUtargetcov: 85
-                vOTUquerycov: 0
-
-        ### VIRAL BINNING
-        viral-binning:
-                minimap2params: "-x sr"
-                vrhymeparams: "-m 1000"
-                vrhymeminlen: 2000 # WARNING: cannot be set bellow 2000
+_Options:_
 ```
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0
+    genomad-db
+        Path to geNomad's databases || default: "workflow/database/genomad" [STR]
+    genomad-minlen
+        Minimum viral contig length for the geNomad cutoff || default: 1500 [INT]
+    genomad-params
+        Additional parameters to hand off to geNomad's analysis || default: "" [STR]
+    genomad-cutoff
+        Parameters for hostile decontamination https://github.com/bede/hostile|| default: 0.7 [INT]
+    checkv-database
+        Path to CheckV's database || default: "workflow/database/checkv" [STR]
+    cdhit-params
+        Parameters for hostile decontamination https://github.com/bede/hostile|| default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR}]
+    vOTU-ani
+        Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
+    vOTU-targetcov
+        Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
+    vOTU-querycov
+        Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
+
+
+```
+
 ### 🦠 Viral Taxonomy
-##### Quick Run
+_Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 ### 🦠 Viral Host Analysis
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -184,7 +129,7 @@ snakemake --config \
     --use-conda -j 4
 ```
 ### 🦠 Viral Metabolism
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -195,7 +140,7 @@ snakemake --config \
     --use-conda -j 4
 ```
 ### 🦠 Viral Abundance
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -206,7 +151,7 @@ snakemake --config \
     --use-conda -j 4
 ```
 ### 🧫 Prokaryotic Community
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -216,7 +161,8 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
-### 🧫 Prokaryotic Binning#### Quick Run
+### 🧫 Prokaryotic Binning
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -227,7 +173,7 @@ snakemake --config \
     --use-conda -j 4
 ```
 ### 🧫 Prokaryotic Metabolism
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
@@ -238,7 +184,7 @@ snakemake --config \
     --use-conda -j 4
 ```
 ### 💻 End-to-end 
-#### Quick Run
+_Quick Run:_
 ```
 snakemake --config \
     module="preprocess" \
