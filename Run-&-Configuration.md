@@ -89,7 +89,7 @@ _Options:_
 ```
 --config
     contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
     genomad-db
         Path to geNomad's databases || default: "workflow/database/genomad" [STR]
     genomad-minlen
