@@ -1,10 +1,9 @@
 vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations. The three different inputs are:
 1. [Sample List](#1-sample-list-configsample_listtsv)
 2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
-2. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
+3. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
 
-***
-### 1. Sample List (`config[sample_list.tsv]`)
+## 1. Sample List (`config[sample_list.tsv]`)
 ```bash
 snakemake --config \
     module="end-to-end" \
@@ -22,9 +21,9 @@ The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assem
 - **R1:** The path to the local forward read of raw FASTQ files (if locally available)
 - **R2:** The path to the local reverse read of raw FASTQ files (if locally available)
  
-> You can use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
+You can use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
 
-_1. Example A: Remotely Downloaded Samples_
+>_1. Example A: Remotely Downloaded Samples_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -35,7 +34,7 @@ sample_id       accession       assembly        R1      R2
 
 vOMIX-MEGA will automatically download paired-end files and retrieve all metadata from NCBI. This is the preferred approach for rapid analysis.
 
-_2. Example B: Remotely Downloaded Co-assemblies_
+>_2. Example B: Remotely Downloaded Co-assemblies_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -50,7 +49,7 @@ sample_id       accession       assembly        R1      R2
 
 To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
 
-_3. Example C: Locally Stored Files_
+>_3. Example C: Locally Stored Files_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -68,9 +67,7 @@ For local files, you can either:
 
 In the example above, you can either directly provide the path to your reads or use the `<sample_id>_{1,2}.fastq.gz` format in your `--config datadir="./fastq"` configuration. If using the latter approach, remote files will be automatically downloaded and adopt the same naming system.
 
-***
-
-### 2. Single Sample FASTA Sequence File (`config['fasta']`)
+## 2. Single Sample FASTA Sequence File (`config['fasta']`)
 ```bash
 snakemake --config \
     module="checkv-pyhmmer" \
@@ -81,9 +78,8 @@ snakemake --config \
 ```
 Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
 
-***
 
-### 3. Multi-sample FASTA Directory (`config['fastadir']`)
+## 3. Multi-sample FASTA Directory (`config['fastadir']`)
 ```bash
 snakemake --config \
     module="viral-identify" \
@@ -97,7 +93,5 @@ For independent analysis of multiple FASTA files within an analysis module that 
 To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
 
 
-***
 
-
-### Further Information:
+## Further Information:
