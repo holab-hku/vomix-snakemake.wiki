@@ -5,7 +5,6 @@ vOMIX-MEGA employs three distinct input formats tailored to its diverse modules.
 
 ***
 ### 1. Sample List (`config[sample_list.tsv]`)
-**Example Use**
 ```bash
 snakemake --config \
     module="end-to-end" \
@@ -25,7 +24,7 @@ The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assem
  
 > You can use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
 
-**Example 1: Remotely Downloaded Samples**
+_1. Example A: Remotely Downloaded Samples_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -36,7 +35,7 @@ sample_id       accession       assembly        R1      R2
 
 vOMIX-MEGA will automatically download paired-end files and retrieve all metadata from NCBI. This is the preferred approach for rapid analysis.
 
-**Example 2: Remotely Downloaded Co-assemblies**
+_2. Example B: Remotely Downloaded Co-assemblies_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -51,7 +50,7 @@ sample_id       accession       assembly        R1      R2
 
 To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
 
-**Example 3: Locally Stored Files**
+_3. Example C: Locally Stored Files_
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -72,7 +71,6 @@ In the example above, you can either directly provide the path to your reads or 
 ***
 
 ### 2. Single Sample FASTA Sequence File (`config['fasta']`)
-**Example Use**
 ```bash
 snakemake --config \
     module="checkv-pyhmmer" \
@@ -86,7 +84,6 @@ Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file wit
 ***
 
 ### 3. Multi-sample FASTA Directory (`config['fastadir']`)
-**Example Use**
 ```bash
 snakemake --config \
     module="viral-identify" \
