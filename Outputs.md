@@ -42,9 +42,10 @@ At times where appropriate, instead of `viral` and `prokaryotic` folders, the na
 Since vOMIX-MEGA is a large pipeline, a tidy and accessible file structure was necessary! Here we will break down the main output files for each module, not including the `tmp`, `log`, and `benchmarks` directories that are universal to all modules. 
 
 ### 🛠️ Pre-processing
-The pre-processing module can either be done with host-decontamination, or without. The final outputs of the module are 
+_Outputs:_
 ```bash
 ```
+The pre-processing module can either be done with host-decontamination, or without. The final outputs of the module are 
 
 ADD NOTE ABOUT HOST DECONTAMINATION
 ADD NOTE ABOUT SYMBOLIC LINKS
