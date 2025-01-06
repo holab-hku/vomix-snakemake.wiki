@@ -1,7 +1,11 @@
 vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations. The three different inputs are:
-1. [Sample List](#1-sample-list-configsample_listtsv)
-2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
-3. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
+
+1. 📑 Single Sample FASTA Sequence File (`config['fasta']`)
+2. 📑 Multi-sample FASTA Directory (`config['fastadir']`)
+3. 📑 Sample List TSV (`config[sample_list.tsv]`)
+
+```bash
+```
 
 ### 📑 Single Sample FASTA Sequence File (`config['fasta']`)
 ```bash
@@ -28,7 +32,7 @@ For independent analysis of multiple FASTA files within an analysis module that 
 
 To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
 
-### 📑 Sample List (`config[sample_list.tsv]`)
+### 📑 Sample List TSV (`config[sample_list.tsv]`)
 ```bash
 snakemake --config \
     module="end-to-end" \
