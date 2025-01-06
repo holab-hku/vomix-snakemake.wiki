@@ -1,7 +1,7 @@
 # Table of Contents
 * 🛠️ Pre-processing
 * 🛠️ Assembly & Co-assembly 
-* 🦠 Viral Identification (100X Faster)
+* 🦠 Viral Identify 
 * 🦠 Viral Taxonomy 
 * 🦠 Viral Host Analysis
 * 🦠 Viral Metabolism 
