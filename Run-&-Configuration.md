@@ -62,6 +62,12 @@ _Options:_
     indexpath
         Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
 ```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
+
 
 ### 🛠️ Assembly & Co-assembly
 _Quick Run:_
@@ -69,7 +75,7 @@ _Quick Run:_
 snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```
+```bash
 --config
     megahit-minlen
         Minimum length for MEGAHIT to use for contig building || default: 300
@@ -80,13 +86,18 @@ _Options:_
     spades-memory
         Parameters for hostile decontamination https://github.com/bede/hostile|| default: 250 NUM
 ```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
 ### 🦠 Viral Identify
 _Quick Run:_
 ```
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```
+```bash
 --config
     contig-minlen
         Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
@@ -108,15 +119,28 @@ _Options:_
         Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
     vOTU-querycov
         Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
-
-
 ```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ✅
+3. Multi Fasta Directory ✅
 
 ### 🦠 Viral Taxonomy
 _Quick Run:_
 ```
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
 ### 🦠 Viral Host Analysis
 _Quick Run:_
 ```
@@ -128,33 +152,146 @@ snakemake --config \
     cores=4 \
     --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
 ### 🦠 Viral Metabolism
 _Quick Run:_
 ```
 snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
 ### 🦠 Viral Community
 _Quick Run:_
 ```
 snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
 ### 🧫 Prokaryotic Community
 _Quick Run:_
 ```
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
 ### 🧫 Prokaryotic Binning
 _Quick Run:_
-```
+```bash
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
 ### 🧫 Prokaryotic Metabolism
 _Quick Run:_
-```
+```bash
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
 ### 💻 End-to-end 
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
+### ⚙️ Cluster Fast
+_Quick Run:_
+```
+snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ❌
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
+### ⚙️ CheckV-PyHMMER
+_Quick Run:_
+```
+snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ❌
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
+### ⚙️ Viral Benchmark (Coming Soon)
+
+
+
