@@ -15,7 +15,7 @@
 * ⚙️ CheckV PyHMMER
 * ⚙️ Viral Benchmark Tools
 
-### config.yml 
+## General Configuration 
 All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--configfile config.yml` parameter. 
 
 > NOTE: The config.yml file needs to maintain the correct formatting. We check the format of the config file using JSON schemas and will throw warnings if the proper formatting is not maintained. You can always reference the original correct formatting here (INSERT REFERENCE). 
@@ -37,6 +37,7 @@ _Universal Configuration:_
         Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
 
+## Module-Based Configuration 
 
 ### 🛠️ Pre-processing
 
