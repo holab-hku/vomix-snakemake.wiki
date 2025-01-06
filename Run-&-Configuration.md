@@ -13,6 +13,7 @@
 * 💻 End-to-end 
 * ⚙️ Cluster Fast
 * ⚙️ CheckV PyHMMER
+* ⚙️ Setup Database
 * ⚙️ Viral Benchmark Tools
 
 ## 📑 General Configuration 
