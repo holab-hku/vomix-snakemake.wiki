@@ -60,7 +60,7 @@ The `.vomix` directory is a hidden folder in the `results` directory. It holds a
 ## 📑 Module-based Output Structure
 
 ### 🛠️ Pre-processing
-```
+```bash
 preprocess
 ├── samples
     ├── SampleA
@@ -80,13 +80,10 @@ preprocess
 ├── reports
 └── tmp
 ```
-The pre-processing module can either be done with host-decontamination, or without. The final outputs of the module are 
 
-ADD NOTE ABOUT HOST DECONTAMINATION
-ADD NOTE ABOUT SYMBOLIC LINKS
 
 ### 🛠️ Assembly & Co-assembly
-```
+```bash
 assembly/megahit
 ├── samples
     ├── SampleA
@@ -124,6 +121,17 @@ viral/identify
 ├── logs
 ├── benchmarks
 └── tmp
+```
+
+The main output from this module is `classification_summary_vOTUs.csv` in comma separated format (CSV) and includes the following columns:
+
+```csv
+,checkv_contig_length,checkv_provirus,checkv_proviral_length,checkv_gene_count,checkv_viral_genes,checkv_host_genes,checkv_quality,checkv_miuvig_quality,checkv_completeness,checkv_completeness_method,checkv_contamination,checkv_kmer_freq,checkv_warnings,genomad_length,genomad_topology,genomad_coordinates,genomad_n_genes,genomad_genetic_code,genomad_virus_score,genomad_fdr,genomad_n_hallmarks,genomad_marker_enrichment,genomad_taxonomy,sequence_id,sample_id,hit-score,provirus-hit-score,type
+k141_100002_R0453-CKC,174529,No,,173,1,104,High-quality,High-quality,100.0,HMM-based (lower-bound),0.0,1.0,,31003,Provirus,2-31004,34,11,0.8521,0.0259,0,4.0464,Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes,k141_100002,R0453-CKC,1,1,Provirus (Low-Confidence)
+k141_100009_R0637,47649,No,,61,11,0,Complete,High-quality,100.0,DTR (high-confidence),0.0,1.0,,47649,DTR,,61,11,0.9993,0.0007,2,79.3241,Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes,k141_100009,R0637,1,0,Virus
+k141_100011_R0347-KKS,126146,Yes,25378.0,145,16,79,Medium-quality,Genome-fragment,66.08,AAI-based (high-confidence),79.88,1.0,contig >1.5x longer than expected genome length,29908,Provirus,1-29908,39,11,0.9992,0.0008,11,41.8736,Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes,k141_100011,R0347-KKS,1,2,Provirus
+k141_10001_R0144-CMS,40691,Yes,38137.0,58,21,4,Medium-quality,Genome-fragment,79.09,AAI-based (high-confidence),6.28,1.0,,40691,No terminal repeats,,58,11,0.9992,0.0008,13,66.3957,Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes,k141_10001,R0144-CMS,1,1,Provirus (Low-Confidence)
+k141_100023_R0532,87316,No,,114,13,2,High-quality,High-quality,100.0,AAI-based (high-confidence),0.0,1.0,,87316,No terminal repeats,,114,11,0.9993,0.0007,11,158.404,Viruses;Duplodnaviria;Heunggongvirae;Uroviricota;Caudoviricetes,k141_100023,R0532,1,0,Virus
 ```
 
 ### 🦠 Viral Taxonomy
