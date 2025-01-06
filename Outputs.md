@@ -16,6 +16,8 @@
 
 
 ## 📑 General Output Structure
+### --config outdir="results"
+
 You can set a relative output directory using the `outdir` configuration in the `config/config.yml` file or pass it on to snakemake as `--config outidr="results"`. By default, `./results/` is used. All outputs of vOMIX-MEGA will be written in a structured, hierarchal manner, relative to this directory. 
 
 ```bash 
@@ -39,6 +41,21 @@ _Subdirectories:_
 5. **Logs**: Holds the STDOUT and STDERR of jobs for troubleshooting.  
 6. **Temporary**: Stores temporary files deleted after job completion.  
 7. **Reports**: If applicable, will hold general reports such as assembly statistics, pre-processing reports, etc. 
+
+### .vomix Directory
+```bash
+.vomix
+├── samples.json # Latest Run
+├── assemblies.json # Latest Run
+└── log
+    ├── vomixYYYYMMDD_HHMMSS # Run History
+       ├── sample.json
+       ├── assemblies.json
+       └── config.json
+```
+The `.vomix` directory is a hidden folder in the `results` directory. It holds are the run-specific information for your job including the current `sample.json` and `assemblies.json` as well as a history of them in `log` alongside the full configuration `config.json` used in that run. 
+
+> NOTE: Snakemake also has its own cache and history in the `.snakemake` file where the Snakefile resides. Please read more at https://snakemake.readthedocs.io/en/stable/ 
 
 ## 📑 Module-based Output Structure
 
