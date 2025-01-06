@@ -23,7 +23,9 @@ The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assem
  
 You can use `--config datadir="path/to/fastqdir"` to specify the path where the data will be downloaded or already resides. The default directory is `./fastq`.
 
->_1. Example A: Remotely Downloaded Samples_
+>_1. Example A: Remotely Downloaded Samples_ vOMIX-MEGA will automatically download paired-end files and retrieve all metadata from NCBI. This is the preferred approach for rapid analysis.
+
+
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -32,9 +34,7 @@ sample_id       accession       assembly        R1      R2
         SRR5898934
 ```
 
-vOMIX-MEGA will automatically download paired-end files and retrieve all metadata from NCBI. This is the preferred approach for rapid analysis.
-
->_2. Example B: Remotely Downloaded Co-assemblies_
+>_2. Example B: Remotely Downloaded Co-assemblies_ To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
 
 ```tsv
 sample_id       accession       assembly        R1      R2
@@ -47,7 +47,6 @@ sample_id       accession       assembly        R1      R2
         SRR5716302      mouse-C
 ```
 
-To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
 
 >_3. Example C: Locally Stored Files_
 
