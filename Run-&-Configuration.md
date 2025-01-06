@@ -36,7 +36,6 @@ _Universal Configuration:_
     splits
         Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
-
 ## 📑 Module-Based Configuration 
 
 ### 🛠️ Pre-processing
@@ -68,15 +67,13 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-
-
 ### 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
 snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     megahit-minlen
         Minimum length for MEGAHIT to use for contig building || default: 300
@@ -98,7 +95,7 @@ _Quick Run:_
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     contig-minlen
         Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
@@ -134,15 +131,29 @@ snakemake --config module="preprocess" outdir="sample/results" datadir="sample/f
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    viphogs-hmmeval
+        Minimum e value for ViPhogs hmms to be considered a hit || default: 0.01 [NUM]
+    viphogs-prop
+        Minimum proportion of annotated genes required for taxonomic assignment || default: 0.6 [NUM]
+    PhaBox2-db
+        Path to phabox database directory || default: "workflow/database/phabox_db_v2"
+    phagcn-minlen
+        Minimum contig length to filter before PaGCN taxonomy annotation || default: 1500 [INT]
+    phagcn-params
+        Additional parameters to pass on to PhaGCN || default: "" [STR]
+    diamond-params
+        Parameters for taxonomic classification using diamond || default: "--query-cover 50 --subject-cover 50 --evalue 1e-5 --max-target-seqs 1000" [INT] || WARNING: strongly recommend not changing this as it has been extensively tested by https://doi.org/10.1038/s41564-021-00928-6
+    genomad-db
+        Path to geNomad database directory || default: "workflow/database/genomad" [STR]
+    genomad-params
+        Additional parameters to pass on to geNomad || default: "--enable-score-calibration --relaxed" [INT]
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Host Analysis
+### 🦠 Viral Host Analysis 🦠
 _Quick Run:_
 ```
 snakemake --config \
@@ -164,7 +175,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Metabolism
+### 🦠 Viral Metabolism 🦠
 _Quick Run:_
 ```
 snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -180,7 +191,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Community
+### 🦠 Viral Community 🦠
 _Quick Run:_
 ```
 snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -196,7 +207,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Community
+### 🧫 Prokaryotic Community 🧫
 _Quick Run:_
 ```
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -212,7 +223,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Binning
+### 🧫 Prokaryotic Binning 🧫
 _Quick Run:_
 ```bash
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -228,7 +239,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Metabolism
+### 🧫 Prokaryotic Metabolism 🧫
 _Quick Run:_
 ```bash
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -244,7 +255,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 💻 End-to-end 
+### 💻 End-to-end 💻
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -260,7 +271,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### ⚙️ Cluster Fast
+### ⚙️ Cluster Fast ⚙️
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -276,7 +287,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ CheckV-PyHMMER
+### ⚙️ CheckV-PyHMMER ⚙️
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -292,7 +303,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ Viral Benchmark (Coming Soon)
+### ⚙️ Viral Benchmark (Coming Soon) ⚙️
 
 
 
