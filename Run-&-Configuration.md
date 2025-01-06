@@ -38,7 +38,7 @@ _Universal Configuration:_
 ```
 ## 📑 Module-Based Configuration 
 
-### 🛠️ Pre-processing 🛠️
+### 🛠️ Pre-processing
 
 _Quick Run:_
 ```bash
@@ -67,7 +67,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🛠️ Assembly & Co-assembly 🛠️
+### 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
 snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -89,7 +89,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Identify 🦠
+### 🦠 Viral Identify
 _Quick Run:_
 ```
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -153,7 +153,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Host Analysis 🦠
+### 🦠 Viral Host Analysis
 _Quick Run:_
 ```
 snakemake --config \
@@ -175,7 +175,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Metabolism 🦠
+### 🦠 Viral Metabolism
 _Quick Run:_
 ```
 snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -191,7 +191,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Community 🦠
+### 🦠 Viral Community
 _Quick Run:_
 ```
 snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -207,7 +207,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Community 🧫
+### 🧫 Prokaryotic Community
 _Quick Run:_
 ```
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -223,7 +223,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Binning 🧫
+### 🧫 Prokaryotic Binning
 _Quick Run:_
 ```bash
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -239,7 +239,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Metabolism 🧫
+### 🧫 Prokaryotic Metabolism
 _Quick Run:_
 ```bash
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -255,7 +255,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 💻 End-to-end 💻
+### 💻 End-to-end
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -271,7 +271,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### ⚙️ Cluster Fast ⚙️
+### ⚙️ Cluster Fast
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -287,7 +287,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ CheckV-PyHMMER ⚙️
+### ⚙️ CheckV-PyHMMER
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -303,7 +303,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ Viral Benchmark (Coming Soon) ⚙️
+### ⚙️ Viral Benchmark (Coming Soon)
 
 
 
