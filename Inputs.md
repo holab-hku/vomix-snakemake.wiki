@@ -3,6 +3,31 @@ vOMIX-MEGA employs three distinct input formats tailored to its diverse modules.
 2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
 3. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
 
+### 📑 Single Sample FASTA Sequence File (`config['fasta']`)
+```bash
+snakemake --config \
+    module="checkv-pyhmmer" \
+    outdir="sample/results" \
+    fasta="sample/contigs/phage.fa" \    # points to a valid fasta file for analysis
+    cores=4 \
+    --use-conda -j 4
+```
+Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
+
+
+### 📑 Multi-sample FASTA Directory (`config['fastadir']`)
+```bash
+snakemake --config \
+    module="viral-identify" \
+    outdir="sample/results" \
+    fastadir="sample/contigs" \   # points to valid directory with fasta files file for analysis
+    cores=4 \
+    --use-conda -j 4
+```
+For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your assembly software and aiming to identify viral contigs within assembled sequences.
+
+To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
+
 ### 📑 Sample List (`config[sample_list.tsv]`)
 ```bash
 snakemake --config \
@@ -64,29 +89,5 @@ WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        S
 >2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
 
 
-### 📑 Single Sample FASTA Sequence File (`config['fasta']`)
-```bash
-snakemake --config \
-    module="checkv-pyhmmer" \
-    outdir="sample/results" \
-    fasta="sample/contigs/phage.fa" \    # points to a valid fasta file for analysis
-    cores=4 \
-    --use-conda -j 4
-```
-Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
-
-
-### 📑 Multi-sample FASTA Directory (`config['fastadir']`)
-```bash
-snakemake --config \
-    module="viral-identify" \
-    outdir="sample/results" \
-    fastadir="sample/contigs" \   # points to valid directory with fasta files file for analysis
-    cores=4 \
-    --use-conda -j 4
-```
-For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your assembly software and aiming to identify viral contigs within assembled sequences.
-
-To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
 
 ### Further Information:
