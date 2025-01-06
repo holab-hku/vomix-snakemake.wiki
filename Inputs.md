@@ -3,7 +3,7 @@ vOMIX-MEGA employs three distinct input formats tailored to its diverse modules.
 2. [Single Sample FASTA Sequence File](#2-single-sample-fasta-sequence-file-configfasta)
 3. [Multi-sample FASTA Directory](#3-multi-sample-fasta-directory-configfastadir)
 
-## 1. Sample List (`config[sample_list.tsv]`)
+## 📑 Sample List (`config[sample_list.tsv]`)
 ```bash
 snakemake --config \
     module="end-to-end" \
@@ -67,7 +67,7 @@ For local files, you can either:
 
 In the example above, you can either directly provide the path to your reads or use the `<sample_id>_{1,2}.fastq.gz` format in your `--config datadir="./fastq"` configuration. If using the latter approach, remote files will be automatically downloaded and adopt the same naming system.
 
-## 2. Single Sample FASTA Sequence File (`config['fasta']`)
+## 📑 Single Sample FASTA Sequence File (`config['fasta']`)
 ```bash
 snakemake --config \
     module="checkv-pyhmmer" \
@@ -79,7 +79,7 @@ snakemake --config \
 Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
 
 
-## 3. Multi-sample FASTA Directory (`config['fastadir']`)
+## 📑 Multi-sample FASTA Directory (`config['fastadir']`)
 ```bash
 snakemake --config \
     module="viral-identify" \
