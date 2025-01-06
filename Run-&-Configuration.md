@@ -92,7 +92,7 @@ _Accepted Inputs:_
 ### 🦠 Viral Identify
 _Quick Run:_
 ```
-snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
 ```
@@ -126,7 +126,7 @@ _Accepted Inputs:_
 ### 🦠 Viral Taxonomy
 _Quick Run:_
 ```
-snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
 ```bash
@@ -156,13 +156,7 @@ _Accepted Inputs:_
 ### 🦠 Viral Host Analysis
 _Quick Run:_
 ```
-snakemake --config \
-    module="preprocess" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \
-    samplelist="sample/sample_list.tsv" \
-    cores=4 \
-    --use-conda -j 4
+snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
 ```bash
@@ -174,6 +168,23 @@ _Accepted Inputs:_
 1. Sample List TSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
+
+### 🦠 Viral Community
+_Quick Run:_
+```
+snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
+```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ✅
+2. Single Fasta ❌
+3. Multi Fasta Directory ❌
+
 
 ### 🦠 Viral Metabolism
 _Quick Run:_
@@ -191,26 +202,10 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Community
-_Quick Run:_
-```
-snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
-```
-_Options:_
-```bash
---config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-```
-_Accepted Inputs:_
-1. Sample List TSV ✅
-2. Single Fasta ❌
-3. Multi Fasta Directory ❌
-
 ### 🧫 Prokaryotic Community
 _Quick Run:_
 ```
-snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
 _Options:_
 ```bash
@@ -258,7 +253,7 @@ _Accepted Inputs:_
 ### 💻 End-to-end
 _Quick Run:_
 ```
-snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
 _Options:_
 ```bash
@@ -274,7 +269,7 @@ _Accepted Inputs:_
 ### ⚙️ Cluster Fast
 _Quick Run:_
 ```
-snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
 ```bash
@@ -290,7 +285,7 @@ _Accepted Inputs:_
 ### ⚙️ CheckV-PyHMMER
 _Quick Run:_
 ```
-snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
 ```bash
@@ -302,6 +297,23 @@ _Accepted Inputs:_
 1. Sample List TSV ❌
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
+
+### ⚙️ Setup-Database
+_Quick Run:_
+```
+snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+```
+_Options:_
+```bash
+--config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+```
+_Accepted Inputs:_
+1. Sample List TSV ❌
+2. Single Fasta ✅
+3. Multi Fasta Directory ❌
+
 
 ### ⚙️ Viral Benchmark (Coming Soon)
 
