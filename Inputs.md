@@ -1,46 +1,14 @@
-vOMIX-MEGA employs three distinct input formats tailored to its diverse modules. Each format adheres to specific guidelines while maintaining flexibility to accommodate user-defined variations. The three different inputs are:
-
-1. 📑 Single Sample FASTA Sequence File (`config['fasta']`)
-2. 📑 Multi-sample FASTA Directory (`config['fastadir']`)
-3. 📑 Sample List TSV (`config[sample_list.tsv]`)
-
+### 📑 1. Sample List TSV
 ```bash
+snakemake --config module="end-to-end" datadir="sample/fastq" samplelist="sample/sample_list.tsv" outdir="sample/results" --use-conda -j 4 -c 4 --latency-wait 30
 ```
-
-### 📑 Single Sample FASTA Sequence File (`config['fasta']`)
+_Options_:
 ```bash
-snakemake --config \
-    module="checkv-pyhmmer" \
-    outdir="sample/results" \
-    fasta="sample/contigs/phage.fa" \    # points to a valid fasta file for analysis
-    cores=4 \
-    --use-conda -j 4
-```
-Sometimes you'd want to analyze only a single fasta file (e.g., a fasta file with viral contigs for taxonomy). This input would allow you to do exactly that and takes the name of the sample from its file base name. 
-
-
-### 📑 Multi-sample FASTA Directory (`config['fastadir']`)
-```bash
-snakemake --config \
-    module="viral-identify" \
-    outdir="sample/results" \
-    fastadir="sample/contigs" \   # points to valid directory with fasta files file for analysis
-    cores=4 \
-    --use-conda -j 4
-```
-For independent analysis of multiple FASTA files within an analysis module that doesn't require paired-end reads, utilize the `config['fastadir']` parameter. This is particularly useful when employing your assembly software and aiming to identify viral contigs within assembled sequences.
-
-To facilitate this process, consolidate all FASTA files into a single directory and provide its path as input to Snakemake.
-
-### 📑 Sample List TSV (`config[sample_list.tsv]`)
-```bash
-snakemake --config \
-    module="end-to-end" \
-    outdir="sample/results" \
-    datadir="sample/fastq" \    # Points to data directory where pair end files exist or will be downloaded
-    samplelist="sample/sample_list.tsv" \    # Points to valid sample_list.tsv file
-    cores=4 \
-    --use-conda -j 4
+--config 
+   datadir 
+   Points to data directory where pair end files exist or will be downloaded
+   samplelist  
+   Points to valid sample_list.tsv file
 ```
 The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assemblies. It is a tab-delimited file with four main columns:
 
@@ -93,5 +61,20 @@ WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        S
 >2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
 
 
+
+### 📑 2. Single Sample FASTA Sequence File 
+```bash
+snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/phage.fa" outdir="sample/results" --use-conda -j 4 -c 4
+```
+_Modules that accept this input_
+1. Viral-Identify
+2. Viral-Taxonomy
+3. CheckV-PyHMMER
+4. Clustering-Fast
+
+### 📑 3. Multi-sample FASTA Directory
+```bash
+snakemake --config module="viral-identify" fastadir="sample/contigs" outdir="sample/results" fastadir="sample/contigs" --use-conda -j 4 -c 4
+```
 
 ### Further Information:
