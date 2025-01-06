@@ -16,8 +16,8 @@ vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd 
 _1.1 Install the vOMIX-MEGA base environment:_
 
 ```bash
+# Make sure conda is updated for snakemake compatibility [IMPORTANT]
 # Set channel priority to strict before running vOMIX-MEGA to ensure reproducibility [IMPORTANT]
-# Make sure conda is updated for snakemake compatibility
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
