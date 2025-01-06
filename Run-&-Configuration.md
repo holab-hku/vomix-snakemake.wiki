@@ -38,7 +38,7 @@ _Universal Configuration:_
 ```
 ## 📑 Module-Based Configuration 
 
-### 🛠️ Pre-processing
+### 🛠️ Pre-processing 🛠️
 
 _Quick Run:_
 ```bash
@@ -67,7 +67,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🛠️ Assembly & Co-assembly
+### 🛠️ Assembly & Co-assembly 🛠️
 _Quick Run:_
 ```bash
 snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -89,7 +89,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Identify
+### 🦠 Viral Identify 🦠
 _Quick Run:_
 ```
 snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
