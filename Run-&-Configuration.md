@@ -189,7 +189,7 @@ _Quick Run:_
 snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
 _Options:_
-```bash
+```
 --config
     mpa-indexv
         The version of the MetaPhlAn4 database to download || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
@@ -209,7 +209,7 @@ _Quick Run:_
 snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     eggNOG-params
         Parameters for running eggNOG-mapper v2. See more at https://github.com/eggnogdb/eggnog-mapper/wiki || default: "-m diamond --hmm_evalue 0.001 --hmm_score 60 --query-cover 20 --subject-cover 20 --tax_scope auto --target_orthologs all --go_evidence non-electronic --report_orthologs" [INT]
@@ -228,7 +228,7 @@ _Quick Run:_
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
 _Options:_
-```bash
+```
 --config
     mpa-params
         Parameters for metaphlan function. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "--ignore_eukaryotes" [STR]
@@ -247,7 +247,7 @@ _Quick Run:_
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     binning-consensus
         Flag to indicate whether multitool binning should be performed with CONCOCT, MetaBAT2, and MaxBin2 and consensus derived from DASTool OR only single-tool binning is performed with VAMB || default: True [True or False]
@@ -280,7 +280,7 @@ _Quick Run:_
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
 ```
 _Accepted Inputs:_
@@ -306,7 +306,7 @@ _Quick Run:_
 snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     clustering-fast
         Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
@@ -330,7 +330,7 @@ _Quick Run:_
 snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     checkv-original
         Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
@@ -350,7 +350,7 @@ _Quick Run:_
 snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     PhaBox2-db
         Path to PhaBox2 database for download || default: "workflow/database/phabox_db_v2" [STR]
