@@ -5,11 +5,11 @@
 * 🦠 Viral Identify 
 * 🦠 Viral Taxonomy 
 * 🦠 Viral Host Analysis
-* 🦠 Viral Metabolism 
+* 🦠 Viral Annotate 
 * 🦠 Viral Community
 * 🧫 Prokaryotic Community 
 * 🧫 Prokaryotic Binning
-* 🧫 Prokaryotic Metabolism
+* 🧫 Prokaryotic Annotate
 * 💻 End-to-end 
 * ⚙️ Cluster Fast
 * ⚙️ CheckV PyHMMER
