@@ -236,25 +236,32 @@ snakemake --config module="prok-binning" outdir="sample/results" datadir="sample
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    binning-consensus
+        Flag to indicate whether multitool binning should be performed with CONCOCT, MetaBAT2, and MaxBin2 and consensus derived from DASTool OR only single-tool binning is performed with VAMB || default: True [True or False]
+    strobealign-params
+        Parameters to pass on to strobealign for short-read alignment. Read more at https://github.com/ksahlin/strobealign || default: "" [STR]
+    MetaBAT2-params
+        Parameters to pass on to MetaBAT2 for consensus binning. Read more at https://gensoft.pasteur.fr/docs/MetaBAT/2.15/ || default: "-m 1500" [STR]
+    MaxBin2-params
+        Parameters to pass on to MaxBin2 for consensus binning. Read more at https://flowcraft.readthedocs.io/en/latest/user/components/maxbin2.html || default: "-min_contig_length 1500 -max_iteration 50 -prob_threshold 0.9" [STR]
+    CONCOCT-params
+        Parameters to pass on to CONCOCT for consensus binning. Read more at https://concoct.readthedocs.io/en/stable/|| default: "" [STR]
+    jgi-summarize-params
+        Parameters to pass on to the jgi_summarize_bam_contig_depths function for MetaBAT2 for transforming depth samples from MaxBin2 for MetaBAT2.|| default: "--percentIdentity 97" [STR]
+    DASTool-params
+        Parameters to pass on to DASTool for consensus binning. Read more at https://github.com/cmks/DAS_Tool || default: "" [STR]
+    drep-params
+        Parameters to pass on to to dRep for dereplication of MAGs. Read more at https://drep.readthedocs.io/en/latest/overview.html  || default: "" [STR]
+    VAMB-params
+        Parameters to pass on to VAMB for single-tool binning. Read more at https://github.com/RasmussenLab/vamb || default: "-m 100" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-## 🧫 Prokaryotic Metabolism
+## 🧫 Prokaryotic Annotate (Coming Soon)
 _Quick Run:_
 ```bash
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -262,8 +269,6 @@ snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sam
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
@@ -275,11 +280,20 @@ _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
-_Options:_
+_Options are same as listed above_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    module
+        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+    workdir
+        Set the working directory for Snakefile (We recommend not changing this)
+    outdir
+        Select the output directory for hierarchal results formatting || default: "./results"
+    intermediate
+        Flag to keep LARGE intermediate files generated during analysis || default: False
+    splits
+        Splits data into N chunks to reduce memory usage wherever possible || default: 0
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
