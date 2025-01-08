@@ -16,7 +16,7 @@
 * ⚙️ Setup Database
 * ⚙️ Viral Benchmark Tools
 
-## 📑 General Configuration 
+# 📑 General Configuration 
 All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--configfile config.yml` parameter. 
 
 > NOTE: The config.yml file needs to maintain the correct formatting. We check the format of the config file using JSON schemas and will throw warnings if the proper formatting is not maintained. You can always reference the original correct formatting here (INSERT REFERENCE). 
@@ -37,9 +37,9 @@ _Universal Configuration:_
     splits
         Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
-## 📑 Module-Based Configuration 
+# 📑 Module-Based Configuration 
 
-### 🛠️ Pre-processing
+## 🛠️ Pre-processing
 
 _Quick Run:_
 ```bash
@@ -68,7 +68,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🛠️ Assembly & Co-assembly
+## 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
 snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -90,7 +90,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Identify
+## 🦠 Viral Identify
 _Quick Run:_
 ```
 snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -124,7 +124,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ✅
 
-### 🦠 Viral Taxonomy
+## 🦠 Viral Taxonomy
 _Quick Run:_
 ```
 snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -154,7 +154,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Host Analysis
+## 🦠 Viral Host Analysis
 _Quick Run:_
 ```
 snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -170,7 +170,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🦠 Viral Community
+## 🦠 Viral Community
 _Quick Run:_
 ```
 snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
@@ -187,7 +187,7 @@ _Accepted Inputs:_
 3. Multi Fasta Directory ❌
 
 
-### 🦠 Viral Metabolism
+## 🦠 Viral Metabolism
 _Quick Run:_
 ```
 snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -203,7 +203,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Community
+## 🧫 Prokaryotic Community
 _Quick Run:_
 ```
 snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
@@ -219,7 +219,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Binning
+## 🧫 Prokaryotic Binning
 _Quick Run:_
 ```bash
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -235,7 +235,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### 🧫 Prokaryotic Metabolism
+## 🧫 Prokaryotic Metabolism
 _Quick Run:_
 ```bash
 snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
@@ -251,7 +251,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### 💻 End-to-end
+## 💻 End-to-end
 _Quick Run:_
 ```
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
@@ -267,7 +267,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-### ⚙️ Cluster Fast
+## ⚙️ Cluster Fast
 _Quick Run:_
 ```
 snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -283,7 +283,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ CheckV-PyHMMER
+## ⚙️ CheckV-PyHMMER
 _Quick Run:_
 ```
 snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -299,7 +299,7 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-### ⚙️ Setup-Database
+## ⚙️ Setup-Database
 _Quick Run:_
 ```
 snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
@@ -316,7 +316,7 @@ _Accepted Inputs:_
 3. Multi Fasta Directory ❌
 
 
-### ⚙️ Viral Benchmark (Coming Soon)
+## ⚙️ Viral Benchmark (Coming Soon)
 
 
 
