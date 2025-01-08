@@ -11,7 +11,7 @@
 * 🧫 Prokaryotic Binning
 * 🧫 Prokaryotic Annotate
 * 💻 End-to-end 
-* ⚙️ Cluster Fast
+* ⚙️ Clustering Fast (vOTU)
 * ⚙️ CheckV PyHMMER
 * ⚙️ Setup Database
 * ⚙️ Viral Benchmark Tools
