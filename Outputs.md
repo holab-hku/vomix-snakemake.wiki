@@ -276,7 +276,7 @@ annotate/prok
 ```
 
 ## 💻 End-to-end 
-```
+```bash
 results
 ├── preprocess
 ├── assembly
@@ -293,3 +293,21 @@ results
     └── viral
 └── binning
 ```
+
+## ⚙️ Clustering Fast (vOTU)
+```bash
+```
+
+## ⚙️ CheckV PyHMMER
+```bash
+```
+
+## ⚙️ Setup Database
+```bash
+```
+
+## ⚙️ Viral Benchmark Tools (Coming Soon)
+```bash
+```
+
+
