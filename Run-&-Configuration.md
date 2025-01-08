@@ -294,20 +294,7 @@ _Quick Run:_
 snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
 ```
 _Options are same as listed above_
-```bash
---config
-    module
-        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
-    workdir
-        Set the working directory for Snakefile (We recommend not changing this)
-    outdir
-        Select the output directory for hierarchal results formatting || default: "./results"
-    intermediate
-        Flag to keep LARGE intermediate files generated during analysis || default: False
-    splits
-        Splits data into N chunks to reduce memory usage wherever possible || default: 0
 
-```
 _Accepted Inputs:_
 1. Sample List TSV ✅
 2. Single Fasta ❌
