@@ -130,7 +130,7 @@ _Quick Run:_
 snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
     viphogs-hmmeval
         Minimum e value for ViPhogs hmms to be considered a hit || default: 0.01 [NUM]
@@ -154,16 +154,23 @@ _Accepted Inputs:_
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
-## 🦠 Viral Host Analysis
+## 🦠 Viral Host
 _Quick Run:_
 ```
 snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
 ```
 _Options:_
-```bash
+```
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    CHERRY-params
+        Parameters to pass on to CHERRY for host identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
+    PhaTYP-params
+        Parameters to pass on to MaxBin2 for lifestyle identification. Read more at https://phage.ee.cityu.edu.hk/wiki || default: "" [STR]
+    iphop-cutoff
+        The number of correct host predictions was evaluated for 3 different score cutoffs corresponding to 20%, 10%, and 5% estimated FDR || default: 90 [NUM]
+    iphop-params
+        Parameters to pass on to iPhOp for consensus host analysis. Read more at https://bitbucket.org/srouxjgi/iphop/src || default: "" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
@@ -340,8 +347,23 @@ snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulat
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    PhaBox2-db
+        Path to PhaBox2 database for download || default: "workflow/database/phabox_db_v2" [STR]
+    genomad-db
+        Path to geNomad database for download || default: "workflow/database/genomad" [STR]
+    checkv-db
+        Path to CheckV database for download || default: "workflow/database/phabox_db_v2" [STR]
+    eggNOG-db
+        Path to eggNOG v2 database for download || default: "workflow/database/eggNOGv2" [STR]
+    eggNOG-db-params
+        Parameters for downloading eggNOG v2 database || default: "" [STR]
+    virsorter2-db
+        Path to VirSorter2 database for download || default: "workflow/database/virsorter2" [STR]
+    iphop-db
+        Path to iPHoP database for download || default: "workflow/database/iphop/Aug_2023_pub_rw" [STR]
+    humann-db
+        Path to HUMAnN3 databases for download || default: "workflow/database/humann" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ❌
