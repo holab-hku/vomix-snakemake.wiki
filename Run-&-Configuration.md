@@ -178,8 +178,11 @@ snakemake --config module="viral-community" outdir="sample/results" datadir="sam
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    mpa-indexv
+        The version of the MetaPhlAn4 database to download || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
+    mpa-params
+        Additional parameters to pass on to metaphlan function. See https://huttenhower.sph.harvard.edu/metaphlan/ for more. || default: "--ignore_eukaryotes" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
@@ -187,16 +190,19 @@ _Accepted Inputs:_
 3. Multi Fasta Directory ❌
 
 
-## 🦠 Viral Metabolism
+## 🦠 Viral Annotate
 _Quick Run:_
 ```
-snakemake --config module="viral-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
 ```
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    eggNOG-params
+        Parameters for running eggNOG-mapper v2. See more at https://github.com/eggnogdb/eggnog-mapper/wiki || default: "-m diamond --hmm_evalue 0.001 --hmm_score 60 --query-cover 20 --subject-cover 20 --tax_scope auto --target_orthologs all --go_evidence non-electronic --report_orthologs" [INT]
+    PhaVIP-params
+        Minimum contig length to filter BEFORE viral identification || default: "" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
@@ -211,8 +217,11 @@ snakemake --config module="prok-community" outdir="sample/results" datadir="samp
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    mpa-params
+        Parameters for metaphlan function. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "--ignore_eukaryotes" [STR]
+    mpa-indexv
+        Database version for metaphlan to use. See more at https://huttenhower.sph.harvard.edu/metaphlan/ || default: "mpa_vOct22_CHOCOPhlAnSGB_202212" [STR]
+
 ```
 _Accepted Inputs:_
 1. Sample List TSV ✅
@@ -227,6 +236,16 @@ snakemake --config module="prok-binning" outdir="sample/results" datadir="sample
 _Options:_
 ```bash
 --config
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    contig-minlen
+        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
     contig-minlen
         Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
 ```
