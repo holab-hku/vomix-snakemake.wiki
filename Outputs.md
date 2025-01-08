@@ -240,17 +240,20 @@ annotate/viral
 ```
 community/metaphlan
 ├── output
-    ├── metaphlan_out.txt
-    ├── metaphlan_out.txt
-
-    └── vOTU_table_tpm.tsv
+    ├── metaphlan_out_SGB.txt
+    ├── metaphlan_out_species.txt
+    ├── metaphlan_out_genus.txt
+    ├── metaphlan_out_family.txt
+    ├── metaphlan_out_order.txt
+    ├── metaphlan_out_class.txt   
+    ├── metaphlan_out_phylum.txt
+    └── metaphlan_out.txt
 ├── samples
 ├── logs
 ├── benchmarks
 └── tmp
 ```
-The main output from this module is `merged_host.csv`, a CSV table summarising the outputs of CHERRY, PhaTYP, and PhaVIP (All tools from the PhaBOX2 suite). It includes the following columns:
-
+The main output from this module is `metaphlan_out.txt`, a tab-delimited TXT file directly from MetaPhlAn4 and its latest database. The associated files derived from this output, such as the `metaphlan_out_SGB.txt` has each entry at SGB level while other levels are filtered out. 
 
 ## 🧫 Prokaryotic Binning (Coming Soon)
 ```
