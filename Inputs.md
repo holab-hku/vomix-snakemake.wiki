@@ -1,4 +1,6 @@
-### 📑 1. Sample List TSV
+# vOMIX-MEGA Input Options
+
+## 📑 Sample List TSV
 ```bash
 snakemake --config module="end-to-end" datadir="sample/fastq" samplelist="sample/sample_list.tsv" outdir="sample/results" --use-conda -j 4 -c 4 --latency-wait 30
 ```
@@ -62,7 +64,7 @@ WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        S
 
 
 
-### 📑 2. Single Sample FASTA Sequence File 
+## 📑 2. Single Sample FASTA Sequence File 
 ```bash
 snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/phage.fa" outdir="sample/results" --use-conda -j 4 -c 4
 ```
@@ -72,9 +74,9 @@ _Modules that accept this input_
 3. CheckV-PyHMMER
 4. Clustering-Fast
 
-### 📑 3. Multi-sample FASTA Directory
+## 📑 3. Multi-sample FASTA Directory
 ```bash
 snakemake --config module="viral-identify" fastadir="sample/contigs" outdir="sample/results" fastadir="sample/contigs" --use-conda -j 4 -c 4
 ```
 
-### Further Information:
+## Further Information:
