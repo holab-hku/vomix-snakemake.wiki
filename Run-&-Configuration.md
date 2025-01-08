@@ -108,10 +108,16 @@ _Options:_
         Additional parameters to hand off to geNomad's analysis || default: "" [STR]
     genomad-cutoff
         Parameters for hostile decontamination https://github.com/bede/hostile|| default: 0.7 [INT]
+    checkv-original
+        Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
+    checkv-params
+        Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
     checkv-database
         Path to CheckV's database || default: "workflow/database/checkv" [STR]
+    clustering-fast
+        Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
     cdhit-params
-        Parameters for hostile decontamination https://github.com/bede/hostile|| default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR}]
+        Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
     vOTU-ani
         Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
     vOTU-targetcov
@@ -315,8 +321,16 @@ snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    clustering-fast
+        Flag to run fast clustering using CheckV's MEGABLAST approach. If set to False, CD-HIT will be used. Proceed with caution as it can be extremely slow at large sequence numbers. || default: True [True or False]
+    cdhit-params
+        Additional parameters to pass on to CD-HIT if clustering-fast is set to False. Read more at https://github.com/weizhongli/cdhit/blob/master/doc/cdhit-user-guide.wiki || default: "-c 0.95 -aS 0.85 -d 400 -M 0 -n 5" [STR]
+    vOTU-ani
+        Minimum average nucleotide identity for fast clustering algorithm of viral contigs || default: 95 [INT]
+    vOTU-targetcov
+        Minimum target coverage for fast clustering algorithm of viral contigs || default: 85 [NUM]
+    vOTU-querycov
+        Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_
 1. Sample List TSV ❌
@@ -331,8 +345,12 @@ snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulat
 _Options:_
 ```bash
 --config
-    contig-minlen
-        Minimum contig length to filter BEFORE viral identification || default: 0 [INT]
+    checkv-original
+        Flag to use CheckV original instead of the much faster version in vOMIX-MEGA, CheckV-PyHMMER. || default: False [True or False]
+    checkv-params
+        Additional parameters to pass on to CheckV. Read more at https://bitbucket.org/berkeleylab/CheckV/src || default: "" [STR]
+    checkv-database
+        Path to CheckV's database || default: "workflow/database/checkv" [STR]
 ```
 _Accepted Inputs:_
 1. Sample List TSV ❌
