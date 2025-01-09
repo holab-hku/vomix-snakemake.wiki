@@ -74,6 +74,8 @@ _Options:_
         Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
 
+> NOTE: To see all snakemake parameters run `snakemake -h`. Configuration nested after `--config` are all specific to vOMIX-MEGA.
+
 ***
 
 
