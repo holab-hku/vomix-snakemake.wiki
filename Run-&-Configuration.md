@@ -43,7 +43,7 @@ _Universal Configuration:_
 
 _Quick Run:_
 ```bash
-snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -71,7 +71,7 @@ _Accepted Inputs:_
 ## 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
-snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -93,7 +93,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Identify
 _Quick Run:_
 ```
-snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -133,7 +133,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Taxonomy
 _Quick Run:_
 ```
-snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -163,7 +163,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Host
 _Quick Run:_
 ```
-snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -186,7 +186,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Community
 _Quick Run:_
 ```
-snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
+snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -206,7 +206,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Annotate
 _Quick Run:_
 ```
-snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -225,7 +225,7 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Community
 _Quick Run:_
 ```
-snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
+snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -244,7 +244,7 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Binning
 _Quick Run:_
 ```bash
-snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -277,7 +277,7 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Annotate (Coming Soon)
 _Quick Run:_
 ```bash
-snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4
+snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -303,7 +303,7 @@ _Accepted Inputs:_
 ## ⚙️ Cluster Fast
 _Quick Run:_
 ```
-snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="cluster-fast" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -327,7 +327,7 @@ _Accepted Inputs:_
 ## ⚙️ CheckV-PyHMMER
 _Quick Run:_
 ```
-snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="checkv-pyhmmer" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -347,7 +347,7 @@ _Accepted Inputs:_
 ## ⚙️ Setup-Database
 _Quick Run:_
 ```
-snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4
+snakemake --config module="setup-database" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
