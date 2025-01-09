@@ -117,6 +117,9 @@ _Options:_
 --cores 
    Use at most N CPU cores/jobs in parallel. If N is omitted or 'all', the limit is set to the number of available CPU cores. In case of cluster/cloud execution, this argument sets the maximum number of cores requested from the cluster or cloud
 
+--jobs 
+   Use at most N CPU cluster/cloud jobs in parallel. For local execution this is an alias for --cores (it is though recommended to use --cores in that case). Note: Set to 'unlimited' to allow any number of parallel jobs.
+
 --dry-run
     Dry-run flag. Show all analysis to be done without running anything
 
