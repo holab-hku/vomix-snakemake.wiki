@@ -37,6 +37,12 @@ _Universal Configuration:_
     splits
         Splits data into N chunks to reduce memory usage wherever possible || default: 0
 ```
+_To check the full snakemake run options run:_
+
+```h
+snakemake -h
+```
+
 # 📑 Module-Based Configuration 
 
 ## 🛠️ Pre-processing
