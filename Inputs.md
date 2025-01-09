@@ -79,5 +79,5 @@ _Modules that accept this input_
 snakemake --config module="viral-identify" fastadir="sample/contigs" outdir="sample/results" fastadir="sample/contigs" --use-conda -j 4 -c 4
 ```
 
-## Further Information:
+## Further Information
 We have a trouble-shooting section with common mistakes coming soon. Please meanwhile ask any questions to our GitHub Issues page.
