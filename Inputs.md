@@ -80,3 +80,4 @@ snakemake --config module="viral-identify" fastadir="sample/contigs" outdir="sam
 ```
 
 ## Further Information:
+We have a trouble-shooting section with common mistakes coming soon. Please meanwhile ask any questions to our GitHub Issues page.
