@@ -41,7 +41,7 @@ cd vOMIX-MEGA
 
 _1.3 Test Viral Contig Identification using Sample Data_
 ```bash
-# Use more memory (8 GB) but run faster (~10 mins)
+# Use more memory (22 GB) but run faster (~10 mins)
 snakemake --use-conda --config module="viral-identify" outdir="test_res" splits=0 fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" -j 4 --latency-wait 20     
 
 # Use less memory (8 GB) but run slower (~40 mins)
