@@ -1,19 +1,19 @@
 # Table of Contents
-* 🛠️ Pre-processing
-* 🛠️ Assembly & Co-assembly 
-* 🦠 Viral Identify 
-* 🦠 Viral Taxonomy 
-* 🦠 Viral Host Analysis
-* 🦠 Viral Annotate 
-* 🦠 Viral Community
-* 🧫 Prokaryotic Community 
-* 🧫 Prokaryotic Binning
-* 🧫 Prokaryotic Annotate
-* 💻 End-to-end 
-* ⚙️ Clustering Fast (vOTU)
-* ⚙️ CheckV PyHMMER
-* ⚙️ Setup Database
-* ⚙️ Viral Benchmark Tools
+* 🛠️ [Preprocessing](#-pre-processing)
+* 🛠️ [Assembly & Co-assembly](#-assembly-&-co-assembly) 
+* 🦠 [Viral Identify](#-viral-identify)
+* 🦠 [Viral Taxonomy](#-viral-taxonomy) 
+* 🦠 [Viral Host Analysis](#-viral-host-analysis)
+* 🦠 [Viral Annotate](#-viral-annotate) 
+* 🦠 [Viral Community](#-viral-community)
+* 🧫 [Prokaryotic Community](#-prokaryotic-community)
+* 🧫 [Prokaryotic Binning](#-prokaryotic-binning)
+* 🧫 [Prokaryotic Annotate](#-prokaryotic-annotate)
+* 💻 [End-to-end](#-end-to-end) 
+* ⚙️ [Clustering Fast (vOTU)](#-clustering-fasta)
+* ⚙️ [CheckV PyHMMER](#-checkv-pyhmmer)
+* ⚙️ [Setup Database](#-setup-database)
+* ⚙️ [Viral Benchmark Tools](#-viral-benchmark)
 
 # 📑 General Output Structure
 ## --config outdir="results"
@@ -58,7 +58,7 @@ The `.vomix` directory is a hidden folder in the `results` directory. It holds a
 > NOTE: Snakemake also has its own cache and history in the `.snakemake` file where the Snakefile resides. Please read more at https://snakemake.readthedocs.io/en/stable/ 
 
 # 📑 Module-based Output Structure
-
+## test
 ## 🛠️ Pre-processing
 ```bash
 preprocess
