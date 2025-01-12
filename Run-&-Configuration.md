@@ -247,7 +247,7 @@ _Accepted Inputs:_
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
-## 🧫 Prokaryotic Binning
+## 🧫 Prokaryotic Binning (Coming Soon)
 _Quick Run:_
 ```bash
 snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
