@@ -40,6 +40,9 @@ _1. Look at the standard output printed on your screen for any errors_
 _2. Check the log file of the specific job that is raising the error_
 ```
 ```
-_3. Check the log file of the specific job that is raising the error_
+_3. Read the documentation of the software with the error to seek solutions_ 
+```
+```
+_4. If you still cannot find a solution, raise an issue with us with the log file_
 ```
 ```
