@@ -1,4 +1,4 @@
-## Quick Start
+# Quick Start
 vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd like to show you otherwise! vOMIX-MEGA is here to simplify everything, remove tedious ad-hoc coding, and speed up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking. To have a quick start on your analysis, you need to: 
 
 1. **Install vOMIX-MEGA**
@@ -11,7 +11,7 @@ vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd 
 
 ***
 
-### 1. Install vOMIX-MEGA
+## 1. Install vOMIX-MEGA
 
 > NOTE: Before installation, please make sure that your conda is up to date for snakemake compatibility.
 
@@ -81,7 +81,7 @@ _Options:_
 ***
 
 
-### 2. Configure a `sample_list.tsv` file
+## 2. Configure a `sample_list.tsv` file
 
 ```tsv 
 sample_id       accession       assembly        R1      R2
@@ -92,7 +92,7 @@ sample_id       accession       assembly        R1      R2
 The sample_list.tsv is a tab-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our [Inputs](https://github.com/holab-hku/vOMIX-MEGA/wiki/Inputs) documentation page. 
 
 ***
-### 3. Start your end-to-end viral metagenomic analysis!
+## 3. Start your end-to-end viral metagenomic analysis!
 
 ```bash
 # Dry run to check which analysis steps will be performed
@@ -141,6 +141,6 @@ The pipeline handles all processes. To run on a cluster, you can visit [Advanced
 
 > **Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
 
-## Troubleshoot 
+# Troubleshoot 
 
-We have specific guidelines for trouble-shooting vOMIX-MEGA so we can help you out in your analysis journey as efficiently as possible! If you run into any unexpected errors, warnings, etc. please visit our [Troubleshooting Guide](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#trouble-shooting-guide)
+We have specific guidelines for trouble-shooting vOMIX-MEGA so we can help you out in your analysis journey as efficiently as possible! If you run into any unexpected errors, warnings, etc. please visit our [Troubleshooting Guide](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#trouble-shooting-guide).
