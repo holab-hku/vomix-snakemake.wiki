@@ -28,7 +28,29 @@ qstat
 
 # Snakemake Back-end
 
-# Updating vOMIX-MEGA
+# Quick Updating vOMIX-MEGA
+
+While we're working on a stable version of vOMIX-MEGA, we've made it easy to update the development version to facilitate quick bug fixes for your analysis. 
+
+```bash
+# 1) Enter your vOMIX-MEGA directory
+cd vOMIX-MEGA
+conda activate vomix
+
+# 2) Copy update script to the environment bin
+cp workflow/scripts/vomix_update.sh $CONDA_PREFIX/bin/
+chmod +x $CONDA_PREFIX/bin/vomix_update.sh
+
+
+# 3) Check the usage guide and if the script is in $PATH
+vomix_update.sh -h
+
+# 4) Run script to update current directory 
+vomix_update.sh
+```
+
+> NOTE: The `vomix_update.sh` command will ONLY update the i) Snakefile ii) config.yml file iii) rules iv) environments v) scripts IF they have changed since your current version. It will not affect any other file in your directory including analysis. 
+ 
 
 # Trouble-shooting Guide
 
