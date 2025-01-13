@@ -42,8 +42,12 @@ _To check the full snakemake run options run:_
 ```h
 snakemake -h
 ```
+# 📑 Input Configuration 
+There are three different inputs that you can use for vOMIX-MEGA. 
 
-# 📑 Module-Based Configuration 
+You can read each input in more detail in the Inputs documentation. 
+
+# 📑 Module-Based Running 
 
 ## 🛠️ Pre-processing
 
