@@ -140,3 +140,7 @@ _Options:_
 The pipeline handles all processes. To run on a cluster, you can visit [Advanced Usage](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage) for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit [Run & Configuration](https://github.com/holab-hku/vOMIX-MEGA/wiki/Run-&-Configuration) for a detailed run and configuration explanation. 
 
 > **Note:** Conda environments for each module will be installed automatically at the beginning of the command. Databases will be downloaded for each software automatically before the command is run.
+
+## Troubleshoot 
+
+We have specific guidelines for trouble-shooting vOMIX-MEGA so we can help you out in your analysis journey as efficiently as possible! If you run into any unexpected errors, warnings, etc. please visit our [Troubleshooting Guide](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#trouble-shooting-guide)
