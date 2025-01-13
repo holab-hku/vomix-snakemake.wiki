@@ -46,7 +46,7 @@ chmod +x $CONDA_PREFIX/bin/vomix_update.sh
 vomix_update.sh -h
 
 # 4) Run script to update current directory 
-vomix_update.sh
+vomix_update.sh . 
 ```
 
 > NOTE: The `vomix_update.sh` command will ONLY update the i) Snakefile ii) config.yml file iii) rules iv) environments v) scripts IF they have changed since your current version. It will not affect any other file in your directory including analysis. 
