@@ -94,14 +94,11 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 ***
 ### 3. Start your end-to-end viral metagenomic analysis!
 
-_3.1 Dry-run to check which analysis steps will be performed:_
-
 ```bash
+# Dry run to check which analysis steps will be performed
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
-```
-_3.2 Run your pipeline:_
 
-```bash
+# Run your pipeline
 snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --latency-wait 20
 ```
 
