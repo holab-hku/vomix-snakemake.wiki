@@ -14,6 +14,7 @@ vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd 
 ### 1. Install vOMIX-MEGA
 
 > NOTE: Before installation, please make sure that your conda is up to date for snakemake compatibility.
+
 _1.1 Install the vOMIX-MEGA base environment:_
 
 ```bash
