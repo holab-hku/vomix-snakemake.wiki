@@ -419,4 +419,7 @@ _Accepted Inputs:_
 ## ⚙️ Viral Benchmark (Coming Soon)
 
 
+# ⚙️ Troubleshooting Guide
+
+We have specific guidelines for troubleshooting vOMIX-MEGA so we can help you out in your analysis journey as efficiently as possible! If you run into any unexpected errors, warnings, etc. please visit our [Troubleshooting Guide](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#-troubleshooting-guide).
 
