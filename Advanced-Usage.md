@@ -41,7 +41,6 @@ conda activate vomix
 cp workflow/scripts/vomix_update.sh $CONDA_PREFIX/bin/
 chmod +x $CONDA_PREFIX/bin/vomix_update.sh
 
-
 # 3) Check the usage guide and if the script is in $PATH
 vomix_update.sh -h
 
