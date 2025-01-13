@@ -1,6 +1,6 @@
 # Table of Contents
-* 🛠️ [Preprocessing](#-pre-processing)
-* 🛠️ [Assembly & Co-assembly](#-assembly-&-co-assembly) 
+* 🛠️ [Preprocessing](#%EF%B8%8F-pre-processing)
+* 🛠️ [Assembly & Co-assembly](#%EF%B8%8F-assembly--co-assembly) 
 * 🦠 [Viral Identify](#-viral-identify)
 * 🦠 [Viral Taxonomy](#-viral-taxonomy) 
 * 🦠 [Viral Host Analysis](#-viral-host-analysis)
@@ -10,10 +10,10 @@
 * 🧫 [Prokaryotic Binning](#-prokaryotic-binning)
 * 🧫 [Prokaryotic Annotate](#-prokaryotic-annotate)
 * 💻 [End-to-end](#-end-to-end) 
-* ⚙️ [Clustering Fast (vOTU)](#-clustering-fasta)
-* ⚙️ [CheckV PyHMMER](#-checkv-pyhmmer)
-* ⚙️ [Setup Database](#-setup-database)
-* ⚙️ [Viral Benchmark Tools](#-viral-benchmark)
+* ⚙️ [Clustering Fast (vOTU)](#%EF%B8%8F-clustering-fast-votu)
+* ⚙️ [CheckV PyHMMER](#%EF%B8%8F-checkv-pyhmmer)
+* ⚙️ [Setup Database](#%EF%B8%8F-setup-database)
+* ⚙️ [Viral Benchmark Tools](#%EF%B8%8F-viral-benchmark-tools)
 
 # 📑 General Output Structure
 ## --config outdir="results"
