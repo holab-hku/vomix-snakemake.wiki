@@ -208,6 +208,7 @@ The `cherry_network_nodes.tsv` and `cherry_network_edges.tsv` files can come in 
 
 > NOTE: You may alternatively use iPHoP for host analysis, but the database is huge and it takes a very large amount of memory and computation time. Since vOMIX-MEGA is all about accessibility, our comprehensive testing found CHERRY to be superior to all other approaches!
 
+## 🦠 Viral Annotate (Coming Soon)
 
 ## 🦠 Viral Community 
 ```
