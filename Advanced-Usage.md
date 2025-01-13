@@ -51,21 +51,6 @@ vomix_update.sh .
 > NOTE: The `vomix_update.sh` command will ONLY update the i) Snakefile ii) config.yml file iii) rules iv) environments v) scripts IF they have changed since your current version. It will not affect any other file in your directory including analysis. 
  
 
-# 📑 Troubleshooting Guide
-
- To troubleshoot a certain job on vOMIX-MEGA, please follow our recommended protocol. 
-
-_1. Look at the standard output printed on your screen for any errors_
-
-_2. Check the log file of the specific job that is raising the error_
-
-_3. Read the documentation of the software with the error to seek solutions_
-
-_4. Check the issues section on GitHub to see whether a similar problem has been brought up_ 
-
-_5. If you still cannot find a solution, raise an issue with us with the log file_
-
-
 # 📑 Sample List TSV
 ```bash
 snakemake --config module="end-to-end" datadir="sample/fastq" samplelist="sample/sample_list.tsv" outdir="sample/results" --use-conda -j 4 -c 4 --latency-wait 30
