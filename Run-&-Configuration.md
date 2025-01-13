@@ -42,8 +42,32 @@ _To check the full snakemake run options run:_
 ```h
 snakemake -h
 ```
-# 📑 Input Configuration 
+# 📑 Command Line Format 
 There are three different inputs that you can use for vOMIX-MEGA. 
+
+_1. To analyze using sample_list.tsv:_
+```
+--config
+    samplelist
+        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+    datadir
+        Set the working directory for Snakefile (We recommend not changing this)
+```
+
+_2. To analyze a single fasta file:_
+```
+--config
+    fasta
+        Chooses the vOMIX-MEGA module to run || default: "end-to-end"
+```
+
+_3. To analyze a directory of fasta files:_
+```
+--config
+    fastadir
+        Set the working directory for Snakefile (We recommend not changing this)
+```
+
 
 You can read each input in more detail in the Inputs documentation. 
 
@@ -102,16 +126,8 @@ _Accepted Inputs:_
 
 ## 🦠 Viral Identify
 _Quick Run:_
-```
-# sample_list.tsv
-snakemake --config module="viral-identify" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
-
-# single fasta file
-snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
-
-# fasta directory 
-snakemake --config module="viral-identify" fastadir="sample/contigs/" outdir="sample/results" --use-conda -j 4 --latency-wait 20
-
+```bash
+snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
