@@ -9,7 +9,7 @@ One great thing about vOMIX-MEGA is that is can automatically schedule jobs for 
 conda activate vomix
 conda install -c bioconda snakemake-executor-plugin-cluster-generic=1.0.9
 ```
-To run anything with PBS, you need to add additional arguments to your normal commands.
+To run your command with PBS, you need to add additional arguments to your normal commands:
 
 ```bash
 # Local Machine Run
