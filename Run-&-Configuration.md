@@ -1,20 +1,19 @@
 # Table of Contents
-
-* 🛠️ Pre-processing
-* 🛠️ Assembly & Co-assembly 
-* 🦠 Viral Identify 
-* 🦠 Viral Taxonomy 
-* 🦠 Viral Host Analysis
-* 🦠 Viral Annotate 
-* 🦠 Viral Community
-* 🧫 Prokaryotic Community 
-* 🧫 Prokaryotic Binning
-* 🧫 Prokaryotic Annotate
-* 💻 End-to-end 
-* ⚙️ Clustering Fast (vOTU)
-* ⚙️ CheckV PyHMMER
-* ⚙️ Setup Database
-* ⚙️ Viral Benchmark Tools
+* 🛠️ [Preprocessing](#%EF%B8%8F-pre-processing)
+* 🛠️ [Assembly & Co-assembly](#%EF%B8%8F-assembly--co-assembly) 
+* 🦠 [Viral Identify](#-viral-identify)
+* 🦠 [Viral Taxonomy](#-viral-taxonomy) 
+* 🦠 [Viral Host Analysis](#-viral-host-analysis)
+* 🦠 [Viral Annotate](#-viral-annotate) 
+* 🦠 [Viral Community](#-viral-community)
+* 🧫 [Prokaryotic Community](#-prokaryotic-community)
+* 🧫 [Prokaryotic Binning](#-prokaryotic-binning)
+* 🧫 [Prokaryotic Annotate](#-prokaryotic-annotate)
+* 💻 [End-to-end](#-end-to-end) 
+* ⚙️ [Clustering Fast (vOTU)](#%EF%B8%8F-clustering-fast-votu)
+* ⚙️ [CheckV PyHMMER](#%EF%B8%8F-checkv-pyhmmer)
+* ⚙️ [Setup Database](#%EF%B8%8F-setup-database)
+* ⚙️ [Viral Benchmark Tools](#%EF%B8%8F-viral-benchmark-tools)
 
 # 📑 General Configuration 
 All the parameters of vOMIX-MEGA are configured using the `config/config.yml` file. You can create a custom `config.yml` by downloading the template from our GitHub page, altering the parameters, and passing it to the `--configfile config.yml` parameter. 
