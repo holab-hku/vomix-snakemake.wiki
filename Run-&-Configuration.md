@@ -99,7 +99,15 @@ _Accepted Inputs:_
 ## 🦠 Viral Identify
 _Quick Run:_
 ```
+# sample_list.tsv
+snakemake --config module="viral-identify" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+
+# single fasta file
 snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+
+# fasta directory 
+snakemake --config module="viral-identify" fastadir="sample/contigs/" outdir="sample/results" --use-conda -j 4 --latency-wait 20
+
 ```
 _Options:_
 ```
