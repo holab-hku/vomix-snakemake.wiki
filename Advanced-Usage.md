@@ -129,4 +129,7 @@ WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        S
 >2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
 
 
+# ⚙️ Troubleshooting Guide
+
+We have specific guidelines for troubleshooting vOMIX-MEGA so we can help you out in your analysis journey as efficiently as possible! If you run into any unexpected errors, warnings, etc. please visit our [Troubleshooting Guide](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#-troubleshooting-guide).
 
