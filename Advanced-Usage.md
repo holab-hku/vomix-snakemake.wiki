@@ -5,7 +5,7 @@ One great thing about vOMIX-MEGA is that is can automatically schedule jobs for 
 
 ## PBS
 ```bash
-# install 
+# install into your pre-existing conda environment
 conda activate vomix
 conda install -c bioconda snakemake-executor-plugin-cluster-generic=1.0.9
 ```
