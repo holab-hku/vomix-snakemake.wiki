@@ -71,7 +71,7 @@ _3. To analyze a directory of fasta files:_
 
 You can read each input in more detail in the Inputs documentation. 
 
-# 📑 Module-Based Running 
+# 📑 Module-Based Analysis 
 
 ## 🛠️ Pre-processing
 
