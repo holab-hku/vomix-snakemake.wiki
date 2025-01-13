@@ -33,7 +33,7 @@ conda activate vomix
 snakemake -v
 ```
 
-_1.2 Download the GitHub repository:_
+_1.2 Download the GitHub repository_
 
 ```bash
 # clone from GitHub
