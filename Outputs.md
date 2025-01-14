@@ -58,7 +58,7 @@ The `.vomix` directory is a hidden folder in the `results` directory. It holds a
 > NOTE: Snakemake also has its own cache and history in the `.snakemake` file where the Snakefile resides. Please read more at https://snakemake.readthedocs.io/en/stable/ 
 
 # 📑 Module-based Output Structure
-## test
+
 ## 🛠️ Pre-processing
 ```bash
 preprocess
