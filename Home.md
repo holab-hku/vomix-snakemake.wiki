@@ -89,7 +89,7 @@ sample_id       accession       assembly        R1      R2
         SRR5898937
         SRR5898934
 ```
-The sample_list.tsv is a tab-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our [Inputs](https://github.com/holab-hku/vOMIX-MEGA/wiki/Inputs) documentation page. 
+The sample_list.tsv is a tab-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our [Advanced Usage](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#-sample-list-tsv) documentation page. 
 
 ***
 
