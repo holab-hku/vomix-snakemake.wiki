@@ -20,6 +20,8 @@ snakemake --config module="viral-taxonomy" fasta="sample/contigs/contigs_simulat
 qstat
 ```
 
+> Note: Make sure to change the queue name and your email when running the command above
+
 ### General Cluster
 
 # Cloud Execution 
