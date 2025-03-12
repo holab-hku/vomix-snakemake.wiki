@@ -316,7 +316,7 @@ _Accepted Inputs:_
 ## 🧫 Prokaryotic Annotate (Coming Soon)
 _Quick Run:_
 ```bash
-snakemake --config module="prok-metabolism" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
