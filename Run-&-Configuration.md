@@ -202,7 +202,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Host
 _Quick Run:_
 ```
-snakemake --config module="host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
+snakemake --config module="viral-host" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results"  --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
