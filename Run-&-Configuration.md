@@ -49,7 +49,7 @@ Running vOMIX-MEGA with snakemake on the command line is simple. The general str
 snakemake 
 
 # 2) --config to pass vOMIX-MEGA commands 
---config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" 
+--config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" 
 
 # 3) Snakemake execution parameters 
 --use-conda -j 4 --latency-wait 20
@@ -57,14 +57,14 @@ snakemake
 
 _Together they make:_
 ```bash
-snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="preprocess" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 > NOTE: To view all configurations you can pass to vOMIX-MEGA using `--config`, you can check the `config/config.yml` file. To view all Snakemake execution parameters, you can run `snakemake -h`
 
 You can use three different input types to pass on data to vOMIX-MEGA following the format:
 ```bash
-# sample_list.tsv format with datadir for fastq files
-snakemake --config module="viral-identify" samplelist="sample/sample_list.tsv" datadir="sample/fastq" outdir="sample/results" --use-conda -j 4 --latency-wait 20
+# sample_list.csv format with datadir for fastq files
+snakemake --config module="viral-identify" samplelist="sample/sample_list.csv" datadir="sample/fastq" outdir="sample/results" --use-conda -j 4 --latency-wait 20
 
 # single fasta file input accepted in certain modules
 snakemake --config module="viral-identify" fasta="sample/contigs/contigs_simulated_viral_nonviral.fasta" outdir="sample/results" --use-conda -j 4 --latency-wait 20
@@ -74,7 +74,7 @@ snakemake --config module="viral-identify" fastadir="sample/contigs/" outdir="sa
 
 ```
 
-> NOTE: Not all modules accept all three inputs. Please check this page for each module to see what inputs are accepted. In general, `sample_list.tsv` is what you will need for comprehensive analysis, while `fasta` and `fastadir` allow each module to be used independently without the need for running previous vOMIX-MEGA steps.  
+> NOTE: Not all modules accept all three inputs. Please check this page for each module to see what inputs are accepted. In general, `sample_list.csv` is what you will need for comprehensive analysis, while `fasta` and `fastadir` allow each module to be used independently without the need for running previous vOMIX-MEGA steps.  
 
 # 📑 Module-Based Analysis 
 
@@ -82,7 +82,7 @@ snakemake --config module="viral-identify" fastadir="sample/contigs/" outdir="sa
 
 _Quick Run:_
 ```bash
-snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="preprocess" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -103,14 +103,14 @@ _Options:_
         Path to host contamination || default: "./workflow/database/hostile/human-t2t-hla.fa.gz"
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
 ## 🛠️ Assembly & Co-assembly
 _Quick Run:_
 ```bash
-snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="assembly" assembler="megahit" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -125,14 +125,14 @@ _Options:_
         Parameters for hostile decontamination https://github.com/bede/hostile|| default: 250 NUM
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
 ## 🦠 Viral Identify
 _Quick Run:_
 ```bash
-snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="viral-identify" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -165,7 +165,7 @@ _Options:_
         Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ✅
 
@@ -195,7 +195,7 @@ _Options:_
         Additional parameters to pass on to geNomad || default: "--enable-score-calibration --relaxed" [INT]
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
@@ -218,14 +218,14 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
 ## 🦠 Viral Community
 _Quick Run:_
 ```
-snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4 --latency-wait 20
+snakemake --config module="viral-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -237,7 +237,7 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
@@ -245,7 +245,7 @@ _Accepted Inputs:_
 ## 🦠 Viral Annotate
 _Quick Run:_
 ```
-snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="viral-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -257,14 +257,14 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
 ## 🧫 Prokaryotic Community
 _Quick Run:_
 ```
-snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4 --latency-wait 20
+snakemake --config module="prok-community" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -276,14 +276,14 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
 ## 🧫 Prokaryotic Binning (Coming Soon)
 _Quick Run:_
 ```bash
-snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="prok-binning" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
@@ -309,33 +309,33 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
 ## 🧫 Prokaryotic Annotate
 _Quick Run:_
 ```bash
-snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 --latency-wait 20
+snakemake --config module="prok-annotate" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 --latency-wait 20
 ```
 _Options:_
 ```
 --config
 ```
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
 ## 💻 End-to-end
 _Quick Run:_
 ```
-snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" --use-conda -j 4 -c 4
+snakemake --config module="end-to-end" outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" --use-conda -j 4 -c 4
 ```
 _Options are same as listed above_
 
 _Accepted Inputs:_
-1. Sample List TSV ✅
+1. Sample List CSV ✅
 2. Single Fasta ❌
 3. Multi Fasta Directory ❌
 
@@ -359,7 +359,7 @@ _Options:_
         Minimum query coverage for fast clustering algorithm of viral contigs || default: 0 [NUM]
 ```
 _Accepted Inputs:_
-1. Sample List TSV ❌
+1. Sample List CSV ❌
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
@@ -379,7 +379,7 @@ _Options:_
         Path to CheckV's database || default: "workflow/database/checkv" [STR]
 ```
 _Accepted Inputs:_
-1. Sample List TSV ❌
+1. Sample List CSV ❌
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
@@ -410,7 +410,7 @@ _Options:_
 
 ```
 _Accepted Inputs:_
-1. Sample List TSV ❌
+1. Sample List CSV ❌
 2. Single Fasta ✅
 3. Multi Fasta Directory ❌
 
