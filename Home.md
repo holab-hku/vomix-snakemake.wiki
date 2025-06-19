@@ -2,10 +2,10 @@
 vOMIX-MEGA is a big pipeline, and we know it can feel intimidating. Still, we'd like to show you otherwise! vOMIX-MEGA is here to simplify everything, remove tedious ad-hoc coding, and speed up viral metagenomic analysis by miles, all while maintaining full freedom to tune parameters to your liking. To have a quick start on your analysis, you need to: 
 
 1. **Install vOMIX-MEGA**
-2. **Configure a `sample_list.tsv` file**
+2. **Configure a `sample_list.csv` file**
 3. **Start your end-to-end viral metagenomic analysis!**
 
-> NOTE: The `sample_list.tsv` takes SRA accessions and automatically downloads and processes the data for you!
+> NOTE: The `sample_list.csv` takes SRA accessions and automatically downloads and processes the data for you!
 
 > NOTE: vOMIX-MEGA has been designed to use a maximum of 24Gb of memory regardless of the size of data and number of threads used. That's what makes vOMIX-MEGA awesome. You can further reduce this number by introducing the `--config splits=8` which will reduce memory use at the expense of computation time. More on that later.
 
@@ -81,7 +81,7 @@ _Options:_
 ***
 
 
-## 2. Configure a `sample_list.tsv` file
+## 2. Configure a `sample_list.csv` file
 
 ```tsv 
 sample_id       accession       assembly        R1      R2
@@ -89,7 +89,7 @@ sample_id       accession       assembly        R1      R2
         SRR5898937
         SRR5898934
 ```
-The sample_list.tsv is a tab-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our [Advanced Usage](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#-sample-list-tsv) documentation page. 
+The sample_list.csv is a comma-delimited table noting sample names and their assemblies, and pointing to the location of the paired-end sequencing files if available. The easiest way to run vOMIX-MEGA is by writing NCBI SRA accession names as noted above. For the full tutorial, please visit our [Advanced Usage](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage#-sample-list-tsv) documentation page. 
 
 ***
 
@@ -97,10 +97,10 @@ The sample_list.tsv is a tab-delimited table noting sample names and their assem
 
 ```bash
 # Dry run to check which analysis steps will be performed
-snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --dry-run
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" -j 4 --dry-run
 
 # Run your pipeline
-snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.tsv" -j 4 --latency-wait 20
+snakemake --use-conda --configfile config/config.yml --config module="end-to-end" decontam-host=False outdir="sample/results" datadir="sample/fastq" samplelist="sample/sample_list.csv" -j 4 --latency-wait 20
 ```
 
 _Options:_
@@ -135,7 +135,7 @@ _Options:_
     datadir
         Directory in which the paired-end fasta files will be downloaded or already reside
     samplelist
-        Specify the sample_list.tsv file with sample information 
+        Specify the sample_list.csv file with sample information 
 ```
 
 The pipeline handles all processes. To run on a cluster, you can visit [Advanced Usage](https://github.com/holab-hku/vOMIX-MEGA/wiki/Advanced-Usage) for a detailed setup guide. To change the pipeline configuration, you may change the `config.yml` file or visit [Run & Configuration](https://github.com/holab-hku/vOMIX-MEGA/wiki/Run-&-Configuration) for a detailed run and configuration explanation. 
