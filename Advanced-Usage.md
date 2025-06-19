@@ -53,9 +53,9 @@ vomix_update.sh .
 > NOTE: The `vomix_update.sh` command will ONLY update the i) Snakefile ii) config.yml file iii) rules iv) environments v) scripts IF they have changed since your current version. It will not affect any other file in your directory including analysis. 
  
 
-# Sample List TSV
+# Sample List CSV
 ```bash
-snakemake --config module="end-to-end" datadir="sample/fastq" samplelist="sample/sample_list.tsv" outdir="sample/results" --use-conda -j 4 -c 4 --latency-wait 30
+snakemake --config module="end-to-end" datadir="sample/fastq" samplelist="sample/sample_list.csv" outdir="sample/results" --use-conda -j 4 -c 4 --latency-wait 30
 ```
 _Options_:
 ```bash
@@ -63,9 +63,9 @@ _Options_:
    datadir 
    Points to data directory where pair end files exist or will be downloaded
    samplelist  
-   Points to valid sample_list.tsv file
+   Points to valid sample_list.csv file
 ```
-The `sample_list.tsv` file maps paired-end sample data to assemblies or co-assemblies. It is a tab-delimited file with four main columns:
+The `sample_list.csv` file maps paired-end sample data to assemblies or co-assemblies. It is a comma-delimited file with four main columns:
 
 - **sample_id:** The name of the sample
 - **accession:** The SRA accession to the sample for downloading (if not locally available)
@@ -79,38 +79,38 @@ You can use `--config datadir="path/to/fastqdir"` to specify the path where the 
 
 
 
-```tsv
-sample_id       accession       assembly        R1      R2
-        SRR5898936
-        SRR5898937
-        SRR5898934
+```csv
+sample_id,accession,assembly,R1,R2
+,SRR5898936,,,
+,SRR5898937,,,
+,SRR5898934,,,
 ```
 
 >_2. Example B: Remotely Downloaded Co-assemblies_. To co-assemble samples (currently supported by `megahit` assembler), assign the same assembly name to different sample names. This will be used consistently in downstream analysis.
 
-```tsv
-sample_id       accession       assembly        R1      R2
-        DRR093002       mouse-A
-        DRR093003       mouse-A
-        SRR7716469      mouse-B
-        SRR7716465      mouse-B
-        SRR7716471      mouse-B
-        SRR5716301      mouse-C
-        SRR5716302      mouse-C
+```csv
+sample_id,accession,assembly,R1,R2
+,DRR093002,mouse-A,,
+,DRR093003,mouse-A,,
+,SRR7716469,mouse-B,,
+,SRR7716465,mouse-B,,
+,SRR7716471,mouse-B,,
+,SRR5716301,mouse-C,,
+,SRR5716302,mouse-C,,
 ```
 
 
 >_3. Example C: Locally Stored Files_. To configure local files you can either directly provide the path to your reads or use the `<sample_id>_{1,2}.fastq.gz` format in your `--config datadir="./fastq"` configuration. If using the latter approach, remote files will be automatically downloaded and adopt the same naming system.
-```tsv
-sample_id       accession       assembly        R1      R2
-Sample-A
-Sample-B
-Sample-C
-WhateverNameSamp                        Sample-D_whatevername8.fastq.gz        Sample-D_whatevername2.fastq.gz
-      SRR7716469
+```csv
+sample_id,accession,assembly,R1,R2
+Sample-A,,,,
+Sample-B,,,,
+Sample-C,,,,
+WhateverNameSamp,,,Sample-D_whatevername8.fastq.gz,Sample-D_whatevername2.fastq.gz
+,SRR7716469,,,
 ```
 
 
 >For local files, you can either:
->1. Provide full file paths in the R1 and R2 columns of `sample_list.tsv`.
+>1. Provide full file paths in the R1 and R2 columns of `sample_list.csv`.
 >2. Place the FASTQ files in the `config['datadir']` path with the `<sample_id>_{1,2}.fastq.gz` naming format.
