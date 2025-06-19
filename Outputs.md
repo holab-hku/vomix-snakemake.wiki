@@ -82,7 +82,7 @@ preprocess
     └── library_size_stats.csv
 └── tmp
 ```
-The main output of this module is cleaned paired-end fastq files `SampleA_R1.fastq.gz` and `SampleA_R2.fastq.gz`. You can also find an HTML report on the quality filtering at `reports/preprocess_report.html`. Before continuing the analysis, you may filter out certain samples from your `sample_list.tsv` file.
+The main output of this module is cleaned paired-end fastq files `SampleA_R1.fastq.gz` and `SampleA_R2.fastq.gz`. You can also find an HTML report on the quality filtering at `reports/preprocess_report.html`. Before continuing the analysis, you may filter out certain samples from your `sample_list.csv` file.
 
 > NOTE: You may perform host decontamination in the pre-processing step. Please read more about this step in the Runs & Configurations page
 
